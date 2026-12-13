@@ -55,11 +55,13 @@ struct Root: View {
   @AppStorage("city") var city = 0
   @Query(sort: \Walk.date, order: .reverse) var all: [Walk]
   @Environment(\.modelContext) var db
+  @State var planning = false
+  @State var pending: Walk?
   @State var selected: Walk?
   @State var tab = 0
   @State var showError = false
   var walks: [Walk] { all.filter { $0.owner == owner } }
-  var current: Walk? { walks.first { !$0.finished && $0.city == city } }
+  var current: Walk? { walks.first { !$0.finished && $0.city == city && $0.itinerary == nil } }
   var route: Route { Route.all[city] }
   var body: some View {
     TabView(selection: $tab) {
@@ -118,6 +120,27 @@ struct Root: View {
         Settings(l: $l, owner: $owner)
       }
     }
+    .sheet(
+      isPresented: $planning,
+      onDismiss: {
+        selected = pending
+        pending = nil
+      }
+    ) {
+      Drift(r: route, l: l) { plan in
+        let w = Walk(city, owner: owner)
+        do {
+          w.itinerary = try JSONEncoder().encode(plan)
+          db.insert(w)
+          try db.save()
+          pending = w
+        } catch {
+          db.rollback()
+          showError = true
+        }
+        planning = false
+      }
+    }
     .fullScreenCover(item: $selected) { w in WalkPage(w: w, l: l) }
     .environment(\.locale, l.locale)
     .alert(l("無法儲存", "保存できません", "Could not save"), isPresented: $showError) { Button("OK") {} }
@@ -168,7 +191,18 @@ struct Root: View {
           Spacer()
           Text("\(route.minutes) " + l("分鐘", "分", "min") + "   ·   3 " + l("站", "か所", "stops"))
         }.font(.subheadline).padding(.vertical, 17)
-        start
+        Button {
+          planning = true
+        } label: {
+          ActionRow(l("隨興漂流", "気ままな散歩", "Plan a drift"))
+        }.accessibilityIdentifier("drift")
+        if let active = walks.first(where: {
+          !$0.finished && $0.city == city && $0.itinerary != nil
+        }) {
+          Button(l("繼續上次漂流", "前回の散歩を続ける", "Resume drift")) { selected = active }.padding(.top, 14)
+            .accessibilityIdentifier("resumeDrift")
+        }
+        start.padding(.top, 12)
       }.padding(.horizontal, 22).padding(.bottom, 24)
     }.page()
   }
@@ -188,8 +222,11 @@ struct Root: View {
         showError = true
       }
     } label: {
-      ActionRow(
-        current == nil ? l("開始散步", "散歩を始める", "Start walk") : l("繼續散步", "散歩を続ける", "Resume walk"))
+      Label(
+        current == nil
+          ? l("走精選路線", "定番コースを歩く", "Walk featured route")
+          : l("繼續精選路線", "定番コースを続ける", "Resume featured walk"), systemImage: "book"
+      ).frame(maxWidth: .infinity, minHeight: 44)
     }.accessibilityIdentifier("begin")
   }
 }
@@ -202,6 +239,6 @@ struct RouteMap: View {
       ForEach(route.stops.prefix(through + 1)) { s in
         Marker(l(s.name), coordinate: s.location).tint(rust)
       }
-    }.id("\(route.id)-\(through)").mapStyle(.standard(elevation: .flat, emphasis: .muted))
+    }.id(route.stops[through].id).mapStyle(.standard(elevation: .flat, emphasis: .muted))
   }
 }

@@ -29,13 +29,14 @@ struct Stop: Identifiable {
     location = .init(latitude: lat, longitude: lon)
     self.observation = observation
   }
-  func directions(_ l: Language) {
+  func directions(_ l: Language, bike: Bool = false) {
     let item = MKMapItem(
       location: CLLocation(latitude: location.latitude, longitude: location.longitude), address: nil
     )
     item.name = l(name)
     item.openInMaps(launchOptions: [
-      MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking
+      MKLaunchOptionsDirectionsModeKey: bike
+        ? MKLaunchOptionsDirectionsModeCycling : MKLaunchOptionsDirectionsModeWalking
     ])
   }
 }
@@ -145,7 +146,20 @@ struct Route: Identifiable {
   var notes = ["", "", ""]
   @Attribute(.externalStorage) var photos: [Data] = [Data(), Data(), Data()]
   var summary = ""
-  var route: Route { Route.all[city] }
+  var itinerary: Data?
+  var plan: Plan? {
+    guard let itinerary else { return nil }
+    return try? JSONDecoder().decode(Plan.self, from: itinerary)
+  }
+  var route: Route {
+    let r = Route.all[city]
+    guard let plan else { return r }
+    let pool = r.pool
+    return Route(
+      id: city, city: r.city, station: r.station,
+      title: "城市漂流・" + Language.zh(r.city) + "|街歩き・" + Language.ja(r.city) + "|Drift through "
+        + Language.en(r.city), detail: "", minutes: plan.minutes, stops: plan.ids.map { pool[$0] })
+  }
   var finished: Bool { step >= route.stops.count }
   init(_ city: Int, owner: String) {
     self.city = city

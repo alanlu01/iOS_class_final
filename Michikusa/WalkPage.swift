@@ -1,3 +1,4 @@
+import CoreLocation
 import FoundationModels
 import PhotosUI
 import SwiftData
@@ -18,6 +19,7 @@ struct WalkPage: View {
   @Environment(\.dismiss) var dismiss
   @Environment(\.modelContext) var db
   @State private var prompt: String?
+  @State private var noMatch = false
   @State private var busy = false
   @State private var error = false
   @State private var deleting = false
@@ -55,12 +57,30 @@ struct WalkPage: View {
           } else {
             let stop = route.stops[w.step]
             Text(l(stop.name)).font(.title).accessibilityIdentifier("stop")
+            if let plan = w.plan {
+              PlanLabel(plan: plan, l: l)
+              if w.notes[w.step].isEmpty && w.photos[w.step].isEmpty {
+                Button(l("換一站並重排後續", "この先を組み直す", "Replace stop and replan")) {
+                  Task { await reroute(plan) }
+                }.accessibilityIdentifier("reroute").disabled(loading || busy)
+                if noMatch {
+                  Text(
+                    l("沒有其他合適路線，保留原行程。", "別の候補がないため変更しません。", "No alternative. Keeping your route.")
+                  ).font(.caption)
+                }
+              } else {
+                Text(l("本站已留下紀錄，將保留此站。", "記録のある場所は変更できません。", "Stops with entries are kept.")).font(
+                  .caption)
+              }
+            }
             RouteMap(route: route, through: w.step).frame(height: 200)
             Button {
-              stop.directions(l)
+              stop.directions(l, bike: w.plan?.prefs.bike == true)
             } label: {
               Label(
-                l("用地圖步行導航", "マップで徒歩経路を表示", "Walking directions"),
+                w.plan?.prefs.bike == true
+                  ? l("自行車導航", "自転車経路", "Cycling directions")
+                  : l("用地圖步行導航", "マップで徒歩経路を表示", "Walking directions"),
                 systemImage: "arrow.triangle.turn.up.right.diamond")
             }
             Divider()
@@ -82,9 +102,11 @@ struct WalkPage: View {
               }.font(.subheadline).disabled(busy)
               if busy { ProgressView() }
             }
-            Entry(w: w, index: w.step, l: l, editable: true, loading: $loading, error: $error).id(
-              w.step)
+            Entry(w: w, index: w.step, l: l, editable: true, loading: $loading, error: $error)
+              .disabled(busy).id(
+                w.step)
             Button {
+              noMatch = false
               prompt = nil
               w.step += 1
               if !save() { w.step -= 1 }
@@ -113,6 +135,30 @@ struct WalkPage: View {
         l("操作未完成，請再試一次。", "もう一度お試しください。", "Could not complete. Please retry."), isPresented: $error
       ) { Button("OK") {} }
       .onDisappear { if let file { try? FileManager.default.removeItem(at: file) } }
+  }
+  func reroute(_ plan: Plan) async {
+    busy = true
+    defer { busy = false }
+    let base = Route.all[w.city]
+    let previous =
+      w.step > 0
+      ? route.stops[w.step - 1].location : (plan.prefs.start?.point ?? base.origin).coordinate
+    let origin = CLLocation(latitude: previous.latitude, longitude: previous.longitude)
+    guard
+      let alternative = await Planner.make(
+        base, plan.prefs, origin: origin, previous: plan, step: w.step, offline: plan.prefs.offline)
+    else {
+      noMatch = true
+      return
+    }
+    guard w.notes[w.step].isEmpty && w.photos[w.step].isEmpty else { return }
+    let old = w.itinerary
+    do {
+      w.itinerary = try JSONEncoder().encode(alternative)
+      if !save() { w.itinerary = old }
+      prompt = nil
+      noMatch = false
+    } catch { self.error = true }
   }
   @discardableResult func save() -> Bool {
     do {

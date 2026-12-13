@@ -38,3 +38,78 @@ final class WalkTests: XCTestCase {
     app.buttons["langzh-Hant"].tap()
   }
 }
+
+extension WalkTests {
+  @MainActor func testDrift() {
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-owner", UUID().uuidString, "-testOffline"]
+    app.launch()
+    XCTAssertTrue(app.buttons["city0"].waitForExistence(timeout: 15))
+    app.buttons["city0"].tap()
+    app.buttons["drift"].tap()
+    let generate = app.buttons["generate"]
+    XCTAssertTrue(generate.waitForExistence(timeout: 5))
+    if !generate.isHittable { app.swipeUp() }
+    generate.tap()
+    XCTAssertTrue(app.buttons["reveal"].waitForExistence(timeout: 6))
+    app.buttons["reveal"].tap()
+    let stop = app.staticTexts["stop"]
+    XCTAssertTrue(stop.waitForExistence(timeout: 8))
+    let first = stop.label
+    let next = app.buttons["next"]
+    if !next.isHittable { app.swipeUp() }
+    next.tap()
+    let before = stop.label
+    XCTAssertNotEqual(first, before)
+    app.buttons["reroute"].tap()
+    let after = stop.label
+    XCTAssertNotEqual(after, before)
+    XCTAssertNotEqual(after, first)
+    app.buttons["close"].tap()
+    app.terminate()
+    app.launch()
+    XCTAssertTrue(app.buttons["resumeDrift"].waitForExistence(timeout: 15))
+    app.buttons["resumeDrift"].tap()
+    XCTAssertTrue(stop.waitForExistence(timeout: 6))
+    XCTAssertEqual(stop.label, after)
+    for _ in 0..<2 {
+      if !next.isHittable { app.swipeUp() }
+      next.tap()
+    }
+    XCTAssertTrue(app.buttons["export"].waitForExistence(timeout: 6))
+    XCTAssertTrue(app.staticTexts["01   " + first].exists)
+    XCTAssertTrue(app.staticTexts["02   " + after].exists)
+  }
+}
+
+extension WalkTests {
+  @MainActor func testAutomaticPlanner() {
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-owner", UUID().uuidString]
+    app.launch()
+    XCTAssertTrue(app.buttons["city0"].waitForExistence(timeout: 15))
+    app.buttons["city0"].tap()
+    capture("Home")
+    app.buttons["drift"].tap()
+    let generate = app.buttons["generate"]
+    XCTAssertTrue(generate.waitForExistence(timeout: 5))
+    capture("Preferences")
+    if !generate.isHittable { app.swipeUp() }
+    generate.tap()
+    XCTAssertTrue(app.buttons["reveal"].waitForExistence(timeout: 65))
+    XCTAssertFalse(app.staticTexts["stop"].exists)
+    capture("Plan")
+    app.buttons["reveal"].tap()
+    XCTAssertTrue(app.buttons["reroute"].waitForExistence(timeout: 8))
+    capture("FirstStop")
+  }
+
+  @MainActor private func capture(_ name: String) {
+    let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    attachment.name = name
+    attachment.lifetime = .keepAlways
+    add(attachment)
+  }
+}
