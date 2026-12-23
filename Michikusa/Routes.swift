@@ -146,7 +146,43 @@ struct Route: Identifiable {
   var notes = ["", "", ""]
   @Attribute(.externalStorage) var photos: [Data] = [Data(), Data(), Data()]
   var summary = ""
+  var customTitle: String?
+  var coverKey: String?
+  var layout: Int?
+  var times: [Date]?
+  var trail: Data?
+  @Attribute(.externalStorage) var extras: [Data]?
   var itinerary: Data?
+  var count: Int { plan?.ids.count ?? 3 }
+  func install(_ value: Plan) throws {
+    itinerary = try JSONEncoder().encode(value)
+    if notes.count < count {
+      notes += Array(repeating: "", count: count - notes.count)
+      photos += Array(repeating: Data(), count: count - photos.count)
+    }
+  }
+  func gallery(_ i: Int) -> [Data] {
+    ([photos[i]] + Array((extras ?? []).dropFirst(i * 3).prefix(3))).filter { !$0.isEmpty }
+  }
+  func storePhotos(_ images: [Data], _ i: Int) {
+    photos[i] = images.first ?? Data()
+    var more = extras ?? Array(repeating: Data(), count: count * 3)
+    for j in 0..<3 { more[i * 3 + j] = images.count > j + 1 ? images[j + 1] : Data() }
+    extras = more
+  }
+  func title(_ l: Language) -> String {
+    if let customTitle, !customTitle.isEmpty { return customTitle }
+    if plan != nil { return l(route.city) + " · " + l(route.stops[0].name) }
+    return l(route.title)
+  }
+  var cover: Data? {
+    if let key = coverKey?.split(separator: "-").compactMap({ Int($0) }), key.count == 2,
+      key[0] < count, gallery(key[0]).indices.contains(key[1])
+    {
+      return gallery(key[0])[key[1]]
+    }
+    return photos.first { !$0.isEmpty }
+  }
   var plan: Plan? {
     guard let itinerary else { return nil }
     return try? JSONDecoder().decode(Plan.self, from: itinerary)

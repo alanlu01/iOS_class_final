@@ -63,6 +63,8 @@ struct PlanLabel: View {
 struct Drift: View {
   let r: Route
   let l: Language
+  let history: [Int]
+  @State var station = 0
   let begin: (Plan) -> Void
   @StateObject private var location = StartingPoint()
   @Environment(\.dismiss) var dismiss
@@ -75,10 +77,28 @@ struct Drift: View {
     NavigationStack {
       ScrollView {
         VStack(alignment: .leading, spacing: 20) {
-          Text(r.roman + "   /   03 " + l("站", "か所", "STOPS")).captionStyle()
+          Text(r.roman + "   /   \(p.number) " + l("站", "か所", "STOPS")).captionStyle()
           if let plan {
+            Cover(route: r, height: 188)
+            HStack(spacing: 0) {
+              ForEach(plan.ids.indices, id: \.self) { i in
+                if i > 0 { Rectangle().fill(ink.opacity(0.22)).frame(height: 1) }
+                Text(String(format: "%02d", i + 1)).font(.caption.monospaced()).foregroundStyle(
+                  i == 0 ? .white : ink
+                ).frame(width: 30, height: 30).background(
+                  i == 0 ? rust : ink.opacity(0.06), in: Circle())
+              }
+            }
             Text(l("第一站，出發後揭曉。", "最初の行き先は出発後に。", "Your first stop awaits.")).font(.title2)
+            Text(plan.prefs.stationName.map { l($0) } ?? l("目前位置", "現在地", "Current location")).font(
+              .headline)
             PlanLabel(plan: plan, l: l)
+            let free = max(0, plan.prefs.minutes - plan.minutes)
+            if free > 0 {
+              Text(l("另有 \(free) 分鐘可自由停留", "自由時間はあと \(free) 分", "\(free) min left to linger")).font(
+                .footnote
+              ).foregroundStyle(.secondary)
+            }
             Text(
               l("觀展預留", "入館予算", "Visit allowance") + "  " + (r.id < 2 ? "NT$" : "¥")
                 + String(plan.ids.reduce(0) { $0 + r.allowance[$1] }))
@@ -93,15 +113,21 @@ struct Drift: View {
             if failed {
               Text(
                 l(
-                  "找不到符合的路線，請增加時間或改成步行。", "時間を延ばすか、徒歩でお試しください。",
-                  "No match. Allow more time or try walking.")
+                  "找不到符合的路線，請增加時間或減少站數。", "時間を延ばすか、場所を減らしてお試しください。",
+                  "No match. Allow more time or reduce stops.")
               ).foregroundStyle(rust)
             }
             if task != nil {
-              ProgressView(l("正在挑選三個地點…", "行き先を選んでいます…", "Choosing three stops…"))
+              ProgressView(l("正在挑選地點…", "行き先を選んでいます…", "Choosing stops…"))
             } else {
               Button {
-                p.start = location.point.map(Preferences.Start.init)
+                p.visited = history
+                p.stationName =
+                  location.point != nil
+                  ? nil : station == 0 ? r.station : r.catalog.stations[station - 1].name
+                p.start =
+                  (location.point ?? (station == 0 ? nil : r.catalog.stations[station - 1].point))
+                  .map(Preferences.Start.init)
                 p.offline = offline
                 failed = false
                 task = Task {
@@ -134,9 +160,18 @@ struct Drift: View {
   }
   @ViewBuilder var controls: some View {
     HStack {
-      Label(
-        location.point == nil ? l(r.station) : l("現在位置", "現在地", "Current location"),
-        systemImage: location.point == nil ? "tram" : "location")
+      if location.point != nil {
+        Label(l("現在位置", "現在地", "Current location"), systemImage: "location")
+      } else {
+        Picker(selection: $station) {
+          Text(l(r.station)).tag(0)
+          ForEach(r.catalog.stations.indices, id: \.self) { i in
+            Text(l(r.catalog.stations[i].name)).tag(i + 1)
+          }
+        } label: {
+          Image(systemName: "tram")
+        }.pickerStyle(.menu).accessibilityIdentifier("station")
+      }
       Spacer()
       if location.pending {
         ProgressView()
@@ -160,6 +195,11 @@ struct Drift: View {
     Picker("Time", selection: $p.minutes) {
       ForEach([60, 90, 120, 180], id: \.self) { n in Text("\(n) " + l("分", "分", "min")).tag(n) }
     }.pickerStyle(.segmented)
+      .onChange(of: p.minutes) { p.count = nil }
+    Stepper(
+      l("造訪 \(p.number) 站", "\(p.number) か所", "\(p.number) stops"),
+      value: Binding(get: { p.number }, set: { p.count = $0 }), in: 2...8
+    ).accessibilityIdentifier("stopCount")
     Picker("Mode", selection: $p.bike) {
       Text(l("步行", "徒歩", "Walk")).tag(false)
       Text(l("自行車", "自転車", "Cycle")).tag(true)

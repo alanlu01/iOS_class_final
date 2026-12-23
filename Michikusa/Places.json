@@ -1,0 +1,1556 @@
+[
+  {
+    "stations": [
+      {
+        "name": "西門|西門|Ximen",
+        "lat": 25.042,
+        "lon": 121.5067,
+        "tag": 0
+      },
+      {
+        "name": "中山|中山|Zhongshan",
+        "lat": 25.0524,
+        "lon": 121.5203,
+        "tag": 0
+      },
+      {
+        "name": "民權西路|民権西路|Minquan W. Rd.",
+        "lat": 25.0628,
+        "lon": 121.5195,
+        "tag": 0
+      },
+      {
+        "name": "中正紀念堂|中正紀念堂|Chiang Kai-shek Memorial Hall",
+        "lat": 25.0333,
+        "lon": 121.5185,
+        "tag": 0
+      }
+    ],
+    "places": [
+      {
+        "name": "龍山寺|龍山寺|Longshan Temple",
+        "lat": 25.0372,
+        "lon": 121.4994,
+        "tag": 2
+      },
+      {
+        "name": "西門紅樓|西門紅楼|Red House",
+        "lat": 25.04199,
+        "lon": 121.50674,
+        "tag": 2
+      },
+      {
+        "name": "剝皮寮|剝皮寮|Bopiliao Old Street",
+        "lat": 25.03684,
+        "lon": 121.50216,
+        "tag": 0
+      },
+      {
+        "name": "華西街|華西街|Huaxi Street Night Market",
+        "lat": 25.03859,
+        "lon": 121.4985,
+        "tag": 0
+      },
+      {
+        "name": "大稻埕教會|大稲埕教会|Dadaocheng Presbyterian Church",
+        "lat": 25.05961,
+        "lon": 121.51267,
+        "tag": 2
+      },
+      {
+        "name": "貴德街|貴徳街|Gui-de Street",
+        "lat": 25.05527,
+        "lon": 121.50833,
+        "tag": 0
+      },
+      {
+        "name": "新芳春茶行|新芳春茶行|Sin Hong Choon",
+        "lat": 25.05728,
+        "lon": 121.51251,
+        "tag": 2
+      },
+      {
+        "name": "保安宮|保安宮|Dalongdong Baoan Temple",
+        "lat": 25.07317,
+        "lon": 121.51556,
+        "tag": 2
+      },
+      {
+        "name": "孔廟|孔子廟|Taipei Confucius Temple",
+        "lat": 25.0729,
+        "lon": 121.5166,
+        "tag": 2
+      },
+      {
+        "name": "陳德星堂|陳徳星堂|Chen Dexing Ancestral Hall",
+        "lat": 25.05551,
+        "lon": 121.51586,
+        "tag": 2
+      },
+      {
+        "name": "法主公廟|法主公廟|Fa-Chu-Kung Temple",
+        "lat": 25.05382,
+        "lon": 121.51212,
+        "tag": 2
+      },
+      {
+        "name": "寧夏夜市|寧夏夜市|Ningxia Night Market",
+        "lat": 25.05549,
+        "lon": 121.51513,
+        "tag": 0
+      },
+      {
+        "name": "台北市立美術館|台北市立美術館|Taipei Fine Arts Museum",
+        "lat": 25.0721,
+        "lon": 121.5248,
+        "tag": 2
+      },
+      {
+        "name": "台北故事館|台北故事館|Taipei Story House",
+        "lat": 25.07317,
+        "lon": 121.52463,
+        "tag": 2
+      },
+      {
+        "name": "美術公園|美術公園|Zhongshan Fine Arts Park",
+        "lat": 25.07048,
+        "lon": 121.52429,
+        "tag": 1
+      },
+      {
+        "name": "光點台北|台北之家|Spot - Taipei Film House",
+        "lat": 25.05327,
+        "lon": 121.5222,
+        "tag": 2
+      },
+      {
+        "name": "雙城街|双城街|Shuangcheng Street Night Market",
+        "lat": 25.06434,
+        "lon": 121.52436,
+        "tag": 0
+      },
+      {
+        "name": "西門町美國街|アメリカ街|American Street",
+        "lat": 25.0436,
+        "lon": 121.4986,
+        "tag": 0
+      },
+      {
+        "name": "中山堂|中山堂|Zhongshan Hall",
+        "lat": 25.0451,
+        "lon": 121.5052,
+        "tag": 2
+      },
+      {
+        "name": "總統府前|総統府前|Presidential Office",
+        "lat": 25.0404,
+        "lon": 121.5116,
+        "tag": 2
+      },
+      {
+        "name": "二二八和平公園|二二八和平公園|Peace Park",
+        "lat": 25.0415,
+        "lon": 121.5152,
+        "tag": 1
+      },
+      {
+        "name": "臺灣博物館|台湾博物館|Taiwan Museum",
+        "lat": 25.043,
+        "lon": 121.515,
+        "tag": 2
+      },
+      {
+        "name": "站前廣場|駅前広場|Station Square",
+        "lat": 25.046,
+        "lon": 121.5151,
+        "tag": 0
+      },
+      {
+        "name": "南陽街|南陽街|Nanyang Street",
+        "lat": 25.046,
+        "lon": 121.5183,
+        "tag": 0
+      },
+      {
+        "name": "重慶南路書街|書店街|Book Street",
+        "lat": 25.0448,
+        "lon": 121.5133,
+        "tag": 0
+      },
+      {
+        "name": "臺北車站|台北駅|Taipei Main Station",
+        "lat": 25.0488,
+        "lon": 121.5158,
+        "tag": 2
+      },
+      {
+        "name": "京站|京站|Q Square",
+        "lat": 25.0494,
+        "lon": 121.5176,
+        "tag": 0
+      },
+      {
+        "name": "心中山線形公園|中山線形公園|Zhongshan Linear Park",
+        "lat": 25.0539,
+        "lon": 121.5207,
+        "tag": 1
+      },
+      {
+        "name": "赤峰街|赤峰街|Chifeng Street",
+        "lat": 25.056,
+        "lon": 121.5213,
+        "tag": 0
+      },
+      {
+        "name": "雙連市場|双連市場|Shuanglian Market",
+        "lat": 25.0574,
+        "lon": 121.5209,
+        "tag": 0
+      },
+      {
+        "name": "迪化街北段|迪化街北部|North Dihua Street",
+        "lat": 25.0589,
+        "lon": 121.5098,
+        "tag": 0
+      },
+      {
+        "name": "慈聖宮|慈聖宮|Cisheng Temple",
+        "lat": 25.0607,
+        "lon": 121.5102,
+        "tag": 2
+      },
+      {
+        "name": "大橋頭|大橋頭|Daqiaotou",
+        "lat": 25.0642,
+        "lon": 121.5132,
+        "tag": 0
+      },
+      {
+        "name": "臨濟護國禪寺|臨済寺|Linji Temple",
+        "lat": 25.0682,
+        "lon": 121.5188,
+        "tag": 2
+      },
+      {
+        "name": "花博公園|花博公園|Expo Park",
+        "lat": 25.069,
+        "lon": 121.5216,
+        "tag": 1
+      },
+      {
+        "name": "景福門|景福門|East Gate",
+        "lat": 25.0365,
+        "lon": 121.5153,
+        "tag": 2
+      },
+      {
+        "name": "自由廣場|自由広場|Liberty Square",
+        "lat": 25.0356,
+        "lon": 121.518,
+        "tag": 2
+      },
+      {
+        "name": "國家戲劇院|国家戯劇院|National Theater",
+        "lat": 25.0349,
+        "lon": 121.519,
+        "tag": 2
+      },
+      {
+        "name": "國家音樂廳|国家音楽庁|Concert Hall",
+        "lat": 25.0366,
+        "lon": 121.5197,
+        "tag": 2
+      },
+      {
+        "name": "中正紀念堂|中正紀念堂|Memorial Hall",
+        "lat": 25.0343,
+        "lon": 121.5218,
+        "tag": 2
+      },
+      {
+        "name": "南門市場|南門市場|Nanmen Market",
+        "lat": 25.0316,
+        "lon": 121.5183,
+        "tag": 0
+      },
+      {
+        "name": "植物園|植物園|Botanical Garden",
+        "lat": 25.0324,
+        "lon": 121.5097,
+        "tag": 1
+      },
+      {
+        "name": "歷史博物館|歴史博物館|History Museum",
+        "lat": 25.0328,
+        "lon": 121.5114,
+        "tag": 2
+      },
+      {
+        "name": "郵政博物館|郵政博物館|Postal Museum",
+        "lat": 25.0337,
+        "lon": 121.516,
+        "tag": 2
+      }
+    ]
+  },
+  {
+    "stations": [
+      {
+        "name": "美麗島|美麗島|Formosa Boulevard",
+        "lat": 22.6317,
+        "lon": 120.302,
+        "tag": 0
+      },
+      {
+        "name": "中央公園|中央公園|Central Park",
+        "lat": 22.6248,
+        "lon": 120.3012,
+        "tag": 0
+      },
+      {
+        "name": "哈瑪星|哈マ星|Hamasen",
+        "lat": 22.6219,
+        "lon": 120.2748,
+        "tag": 0
+      },
+      {
+        "name": "凹子底|凹子底|Aozihdi",
+        "lat": 22.6581,
+        "lon": 120.3032,
+        "tag": 0
+      },
+      {
+        "name": "左營|左営|Zuoying",
+        "lat": 22.6888,
+        "lon": 120.3092,
+        "tag": 0
+      }
+    ],
+    "places": [
+      {
+        "name": "蓮池潭|蓮池潭|Lotus Lake",
+        "lat": 22.68078,
+        "lon": 120.29172,
+        "tag": 1
+      },
+      {
+        "name": "北極玄天上帝|北極亭|Pei Chi Pavilion",
+        "lat": 22.68446,
+        "lon": 120.29608,
+        "tag": 2
+      },
+      {
+        "name": "春秋閣|春秋閣|Spring & Autumn Pavilions",
+        "lat": 22.68225,
+        "lon": 120.29273,
+        "tag": 2
+      },
+      {
+        "name": "高雄孔廟|高雄孔子廟|Kaohsiung City Temple of Confucius",
+        "lat": 22.68931,
+        "lon": 120.29903,
+        "tag": 2
+      },
+      {
+        "name": "打狗英國領事館|旧英国領事館|The British Consulate",
+        "lat": 22.61886,
+        "lon": 120.26692,
+        "tag": 2
+      },
+      {
+        "name": "雄鎮北門|雄鎮北門|Syongjhen North Gate",
+        "lat": 22.61764,
+        "lon": 120.26654,
+        "tag": 2
+      },
+      {
+        "name": "舊打狗驛|旧打狗駅|The Takao Railway Museum",
+        "lat": 22.62172,
+        "lon": 120.27556,
+        "tag": 2
+      },
+      {
+        "name": "高雄市立美術館|高雄市立美術館|The Kaohsiung Museum of Fine Arts",
+        "lat": 22.6565,
+        "lon": 120.2863,
+        "tag": 2
+      },
+      {
+        "name": "西子灣|西子湾|Sihzihwan Beach",
+        "lat": 22.62585,
+        "lon": 120.26334,
+        "tag": 1
+      },
+      {
+        "name": "光之穹頂|光のドーム|The Dome of Light",
+        "lat": 22.63139,
+        "lon": 120.30195,
+        "tag": 2
+      },
+      {
+        "name": "中央公園|中央公園|Central Park",
+        "lat": 22.62467,
+        "lon": 120.29941,
+        "tag": 1
+      },
+      {
+        "name": "香蕉碼頭|バナナ埠頭|Fishermen's Wharf / Banana Pier",
+        "lat": 22.61773,
+        "lon": 120.28117,
+        "tag": 0
+      },
+      {
+        "name": "鼓山輪渡站|鼓山渡船場|Gushan Ferry",
+        "lat": 22.6225,
+        "lon": 120.2668,
+        "tag": 1
+      },
+      {
+        "name": "濱海一路|浜海一路|Binhai Road",
+        "lat": 22.6229,
+        "lon": 120.2694,
+        "tag": 0
+      },
+      {
+        "name": "武德殿|武徳殿|Wude Hall",
+        "lat": 22.6226,
+        "lon": 120.2732,
+        "tag": 2
+      },
+      {
+        "name": "壽山公園|寿山公園|Shoushan Park",
+        "lat": 22.6244,
+        "lon": 120.2753,
+        "tag": 1
+      },
+      {
+        "name": "文武聖殿|文武聖殿|Wenwu Temple",
+        "lat": 22.6258,
+        "lon": 120.2804,
+        "tag": 2
+      },
+      {
+        "name": "鹽埕第一公有市場|塩埕市場|Yancheng Market",
+        "lat": 22.6263,
+        "lon": 120.2828,
+        "tag": 0
+      },
+      {
+        "name": "歷史博物館|歴史博物館|History Museum",
+        "lat": 22.6256,
+        "lon": 120.2865,
+        "tag": 2
+      },
+      {
+        "name": "愛河|愛河|Love River",
+        "lat": 22.6246,
+        "lon": 120.2881,
+        "tag": 1
+      },
+      {
+        "name": "真愛碼頭|真愛埠頭|Love Pier",
+        "lat": 22.6233,
+        "lon": 120.2905,
+        "tag": 1
+      },
+      {
+        "name": "流行音樂中心|音楽センター|Music Center",
+        "lat": 22.6201,
+        "lon": 120.2909,
+        "tag": 2
+      },
+      {
+        "name": "玫瑰聖母堂|ロザリオ大聖堂|Holy Rosary Cathedral",
+        "lat": 22.6224,
+        "lon": 120.2926,
+        "tag": 2
+      },
+      {
+        "name": "漢神商圈|漢神商店街|Hanshin District",
+        "lat": 22.6217,
+        "lon": 120.2948,
+        "tag": 0
+      },
+      {
+        "name": "新堀江|新堀江|Shinkuchan",
+        "lat": 22.6223,
+        "lon": 120.3017,
+        "tag": 0
+      },
+      {
+        "name": "玉竹街|玉竹街|Yuzhu Street",
+        "lat": 22.6233,
+        "lon": 120.3031,
+        "tag": 0
+      },
+      {
+        "name": "城市光廊|城市光廊|Urban Spotlight",
+        "lat": 22.6254,
+        "lon": 120.2992,
+        "tag": 2
+      },
+      {
+        "name": "文學館|文学館|Literature Museum",
+        "lat": 22.6296,
+        "lon": 120.2967,
+        "tag": 2
+      },
+      {
+        "name": "中央公園西側綠廊|緑道|Greenway",
+        "lat": 22.6301,
+        "lon": 120.2959,
+        "tag": 1
+      },
+      {
+        "name": "六合夜市|六合夜市|Liuhe Market",
+        "lat": 22.6332,
+        "lon": 120.2996,
+        "tag": 0
+      },
+      {
+        "name": "南華商圈|南華商店街|Nanhua Street",
+        "lat": 22.6339,
+        "lon": 120.3036,
+        "tag": 0
+      },
+      {
+        "name": "高雄車站|高雄駅|Kaohsiung Station",
+        "lat": 22.6396,
+        "lon": 120.3027,
+        "tag": 2
+      },
+      {
+        "name": "後驛商圈|後駅商店街|Houyi District",
+        "lat": 22.6416,
+        "lon": 120.2991,
+        "tag": 0
+      },
+      {
+        "name": "愛河之心|愛河の心|Heart of Love River",
+        "lat": 22.6521,
+        "lon": 120.3034,
+        "tag": 1
+      },
+      {
+        "name": "凹子底森林公園|凹子底公園|Aozihdi Park",
+        "lat": 22.6569,
+        "lon": 120.2983,
+        "tag": 1
+      },
+      {
+        "name": "瑞豐夜市|瑞豊夜市|Ruifeng Market",
+        "lat": 22.6664,
+        "lon": 120.2997,
+        "tag": 0
+      },
+      {
+        "name": "漢神巨蛋|漢神巨蛋|Hanshin Arena",
+        "lat": 22.6686,
+        "lon": 120.302,
+        "tag": 0
+      },
+      {
+        "name": "高雄巨蛋|高雄アリーナ|Kaohsiung Arena",
+        "lat": 22.6688,
+        "lon": 120.3032,
+        "tag": 2
+      },
+      {
+        "name": "龍虎塔|龍虎塔|Dragon and Tiger Pagodas",
+        "lat": 22.6811,
+        "lon": 120.2927,
+        "tag": 2
+      },
+      {
+        "name": "啟明堂|啓明堂|Qiming Temple",
+        "lat": 22.6826,
+        "lon": 120.293,
+        "tag": 2
+      },
+      {
+        "name": "天府宮|天府宮|Tianfu Temple",
+        "lat": 22.6855,
+        "lon": 120.2932,
+        "tag": 2
+      },
+      {
+        "name": "原生植物園|原生植物園|Native Plant Garden",
+        "lat": 22.6899,
+        "lon": 120.3011,
+        "tag": 1
+      },
+      {
+        "name": "彩虹市集|レインボーバザール|Rainbow Bazaar",
+        "lat": 22.6884,
+        "lon": 120.3096,
+        "tag": 0
+      },
+      {
+        "name": "新光三越左營店|新光三越左営|Zuoying Mitsukoshi",
+        "lat": 22.6891,
+        "lon": 120.3119,
+        "tag": 0
+      },
+      {
+        "name": "義享天地|義享天地|E Sky Mall",
+        "lat": 22.6565,
+        "lon": 120.3076,
+        "tag": 0
+      },
+      {
+        "name": "龍華市場|龍華市場|Longhua Market",
+        "lat": 22.6561,
+        "lon": 120.2995,
+        "tag": 0
+      },
+      {
+        "name": "明誠公園|明誠公園|Mingcheng Park",
+        "lat": 22.6624,
+        "lon": 120.3021,
+        "tag": 1
+      },
+      {
+        "name": "農十六輕軌站|農十六駅|Nong Shih Liou LRT",
+        "lat": 22.657,
+        "lon": 120.2983,
+        "tag": 0
+      }
+    ]
+  },
+  {
+    "stations": [
+      {
+        "name": "淺草|浅草|Asakusa",
+        "lat": 35.7112,
+        "lon": 139.7978,
+        "tag": 0
+      },
+      {
+        "name": "上野|上野|Ueno",
+        "lat": 35.7137,
+        "lon": 139.7772,
+        "tag": 0
+      },
+      {
+        "name": "兩國|両国|Ryogoku",
+        "lat": 35.6964,
+        "lon": 139.7982,
+        "tag": 0
+      },
+      {
+        "name": "築地|築地|Tsukiji",
+        "lat": 35.667,
+        "lon": 139.7726,
+        "tag": 0
+      },
+      {
+        "name": "日本橋|日本橋|Nihombashi",
+        "lat": 35.6823,
+        "lon": 139.774,
+        "tag": 0
+      }
+    ],
+    "places": [
+      {
+        "name": "雷門|雷門|Kaminarimon",
+        "lat": 35.71112,
+        "lon": 139.79637,
+        "tag": 2
+      },
+      {
+        "name": "寶藏門|宝蔵門|Hōzōmon",
+        "lat": 35.71393,
+        "lon": 139.79668,
+        "tag": 2
+      },
+      {
+        "name": "淺草寺本堂|浅草寺本堂|Kannondō",
+        "lat": 35.71474,
+        "lon": 139.79673,
+        "tag": 2
+      },
+      {
+        "name": "五重塔|五重塔|Gojūnotō",
+        "lat": 35.7141,
+        "lon": 139.79604,
+        "tag": 2
+      },
+      {
+        "name": "淺草神社|浅草神社|Asakusa Jinja",
+        "lat": 35.715,
+        "lon": 139.79743,
+        "tag": 2
+      },
+      {
+        "name": "鎮護堂|鎮護堂|Chingodō Shrine",
+        "lat": 35.71312,
+        "lon": 139.79476,
+        "tag": 2
+      },
+      {
+        "name": "傳法院|伝法院|Dembō-in Temple",
+        "lat": 35.71324,
+        "lon": 139.79546,
+        "tag": 2
+      },
+      {
+        "name": "花屋敷|花やしき|Hanayashiki",
+        "lat": 35.7155,
+        "lon": 139.79469,
+        "tag": 0
+      },
+      {
+        "name": "仲見世|仲見世|Nakamise",
+        "lat": 35.71188,
+        "lon": 139.79645,
+        "tag": 0
+      },
+      {
+        "name": "築地場外市場|築地場外市場|Tsukiji Outer Market",
+        "lat": 35.66139,
+        "lon": 139.76972,
+        "tag": 0
+      },
+      {
+        "name": "築地本願寺|築地本願寺|Tsukiji Hongwanji",
+        "lat": 35.66647,
+        "lon": 139.77232,
+        "tag": 2
+      },
+      {
+        "name": "日本橋|日本橋|Nihonbashi Bridge",
+        "lat": 35.6837,
+        "lon": 139.77439,
+        "tag": 2
+      },
+      {
+        "name": "東京證券交易所|東京証券取引所|Tokyo Stock Exchange",
+        "lat": 35.68267,
+        "lon": 139.77881,
+        "tag": 0
+      },
+      {
+        "name": "濱離宮|浜離宮|Hama-rikyū Gardens",
+        "lat": 35.65995,
+        "lon": 139.76222,
+        "tag": 1
+      },
+      {
+        "name": "三井紀念美術館|三井記念美術館|Mitsui Memorial Museum",
+        "lat": 35.6863,
+        "lon": 139.77314,
+        "tag": 2
+      },
+      {
+        "name": "富岡八幡宮|富岡八幡宮|Tomioka Hachiman Shrine",
+        "lat": 35.67175,
+        "lon": 139.79958,
+        "tag": 2
+      },
+      {
+        "name": "東京晴空塔|東京スカイツリー|Tokyo Skytree",
+        "lat": 35.71014,
+        "lon": 139.81083,
+        "tag": 0
+      },
+      {
+        "name": "江戶東京博物館|江戸東京博物館|Edo-Tokyo Museum",
+        "lat": 35.69639,
+        "lon": 139.79608,
+        "tag": 2
+      },
+      {
+        "name": "刀劍博物館|刀剣博物館|Japanese Sword Museum",
+        "lat": 35.69898,
+        "lon": 139.79363,
+        "tag": 2
+      },
+      {
+        "name": "兩國花火資料館|両国花火資料館|Ryogoku Fireworks Museum",
+        "lat": 35.69375,
+        "lon": 139.79165,
+        "tag": 2
+      },
+      {
+        "name": "菸草與鹽博物館|たばこと塩の博物館|Tobacco and Salt Museum",
+        "lat": 35.706,
+        "lon": 139.80869,
+        "tag": 2
+      },
+      {
+        "name": "兩國國技館|両国国技館|Ryōgoku Kokugikan",
+        "lat": 35.69694,
+        "lon": 139.79333,
+        "tag": 2
+      },
+      {
+        "name": "東京國立博物館|東京国立博物館|Tokyo National Museum",
+        "lat": 35.719,
+        "lon": 139.77633,
+        "tag": 2
+      },
+      {
+        "name": "國立西洋美術館|国立西洋美術館|National Museum of Western Art",
+        "lat": 35.71528,
+        "lon": 139.77583,
+        "tag": 2
+      },
+      {
+        "name": "國立科學博物館|国立科学博物館|National Museum of Nature and Science",
+        "lat": 35.71639,
+        "lon": 139.77625,
+        "tag": 2
+      },
+      {
+        "name": "下町風俗資料館|下町風俗資料館|Shitamachi Museum",
+        "lat": 35.7103,
+        "lon": 139.77268,
+        "tag": 2
+      },
+      {
+        "name": "西鄉隆盛像|西郷隆盛像|Saigō Takamori Statue",
+        "lat": 35.71184,
+        "lon": 139.77418,
+        "tag": 2
+      },
+      {
+        "name": "上野動物園|上野動物園|Ueno Zoo",
+        "lat": 35.7175,
+        "lon": 139.77139,
+        "tag": 1
+      },
+      {
+        "name": "不忍池|不忍池|Shinobazu Pond",
+        "lat": 35.71102,
+        "lon": 139.77075,
+        "tag": 1
+      },
+      {
+        "name": "舊岩崎邸|旧岩崎邸|Former Iwasaki Family House and garden",
+        "lat": 35.70972,
+        "lon": 139.76778,
+        "tag": 2
+      },
+      {
+        "name": "阿美橫丁|アメ横|Ameyoko",
+        "lat": 35.71099,
+        "lon": 139.77452,
+        "tag": 0
+      },
+      {
+        "name": "吾妻橋|吾妻橋|Azuma Bridge",
+        "lat": 35.711,
+        "lon": 139.799,
+        "tag": 1
+      },
+      {
+        "name": "隅田公園|隅田公園|Sumida Park",
+        "lat": 35.7145,
+        "lon": 139.801,
+        "tag": 1
+      },
+      {
+        "name": "合羽橋|かっぱ橋|Kappabashi",
+        "lat": 35.713,
+        "lon": 139.79,
+        "tag": 0
+      },
+      {
+        "name": "上野公園|上野公園|Ueno Park",
+        "lat": 35.7148,
+        "lon": 139.774,
+        "tag": 1
+      },
+      {
+        "name": "清水觀音堂|清水観音堂|Kiyomizu Hall",
+        "lat": 35.7121,
+        "lon": 139.773,
+        "tag": 2
+      },
+      {
+        "name": "上野東照宮|上野東照宮|Ueno Toshogu",
+        "lat": 35.7165,
+        "lon": 139.771,
+        "tag": 2
+      },
+      {
+        "name": "舊安田庭園|旧安田庭園|Yasuda Garden",
+        "lat": 35.698,
+        "lon": 139.793,
+        "tag": 1
+      },
+      {
+        "name": "橫網町公園|横網町公園|Yokoamicho Park",
+        "lat": 35.6993,
+        "lon": 139.797,
+        "tag": 1
+      },
+      {
+        "name": "墨田北齋美術館|すみだ北斎美術館|Hokusai Museum",
+        "lat": 35.6945,
+        "lon": 139.7995,
+        "tag": 2
+      },
+      {
+        "name": "木場公園|木場公園|Kiba Park",
+        "lat": 35.675,
+        "lon": 139.807,
+        "tag": 1
+      },
+      {
+        "name": "深川不動堂|深川不動堂|Fukagawa Fudo",
+        "lat": 35.6728,
+        "lon": 139.797,
+        "tag": 2
+      },
+      {
+        "name": "歌舞伎座|歌舞伎座|Kabukiza",
+        "lat": 35.6697,
+        "lon": 139.767,
+        "tag": 0
+      },
+      {
+        "name": "室町|室町|Muromachi",
+        "lat": 35.6854,
+        "lon": 139.7742,
+        "tag": 0
+      },
+      {
+        "name": "銀座四丁目|銀座四丁目|Ginza Crossing",
+        "lat": 35.6717,
+        "lon": 139.765,
+        "tag": 0
+      },
+      {
+        "name": "銀座六丁目|銀座六丁目|Ginza Six",
+        "lat": 35.6696,
+        "lon": 139.764,
+        "tag": 0
+      },
+      {
+        "name": "新橋演舞場|新橋演舞場|Shimbashi Enbujo",
+        "lat": 35.6676,
+        "lon": 139.7669,
+        "tag": 2
+      },
+      {
+        "name": "築地川銀座公園|築地川銀座公園|Tsukijigawa Ginza Park",
+        "lat": 35.668,
+        "lon": 139.7694,
+        "tag": 1
+      },
+      {
+        "name": "勝鬨橋|勝鬨橋|Kachidoki Bridge",
+        "lat": 35.6633,
+        "lon": 139.775,
+        "tag": 1
+      },
+      {
+        "name": "波除神社|波除神社|Namiyoke Shrine",
+        "lat": 35.664,
+        "lon": 139.7708,
+        "tag": 2
+      }
+    ]
+  },
+  {
+    "stations": [
+      {
+        "name": "梅田|梅田|Umeda",
+        "lat": 34.702,
+        "lon": 135.498,
+        "tag": 0
+      },
+      {
+        "name": "難波|なんば|Namba",
+        "lat": 34.666,
+        "lon": 135.5,
+        "tag": 0
+      },
+      {
+        "name": "天王寺|天王寺|Tennoji",
+        "lat": 34.647,
+        "lon": 135.514,
+        "tag": 0
+      },
+      {
+        "name": "心齋橋|心斎橋|Shinsaibashi",
+        "lat": 34.68,
+        "lon": 135.5,
+        "tag": 0
+      },
+      {
+        "name": "天滿橋|天満橋|Temmabashi",
+        "lat": 34.69,
+        "lon": 135.517,
+        "tag": 0
+      }
+    ],
+    "places": [
+      {
+        "name": "大阪科學館|大阪市立科学館|Osaka Science Museum",
+        "lat": 34.69124,
+        "lon": 135.49152,
+        "tag": 2
+      },
+      {
+        "name": "梅田藍天大廈|梅田スカイビル|Umeda Sky Building",
+        "lat": 34.70528,
+        "lon": 135.48972,
+        "tag": 0
+      },
+      {
+        "name": "造幣局|造幣局|Japan Mint and Mint Museum",
+        "lat": 34.69683,
+        "lon": 135.52119,
+        "tag": 2
+      },
+      {
+        "name": "大阪天滿宮|大阪天満宮|Osaka Tenmangū Shrine",
+        "lat": 34.69742,
+        "lon": 135.51301,
+        "tag": 2
+      },
+      {
+        "name": "四季劇場|四季劇場|Osaka Shiki Musical Theater",
+        "lat": 34.6997,
+        "lon": 135.49452,
+        "tag": 2
+      },
+      {
+        "name": "難波演唱廳|Zeppなんば|Zepp Namba",
+        "lat": 34.65742,
+        "lon": 135.50134,
+        "tag": 2
+      },
+      {
+        "name": "通天閣|通天閣|Tsūtenkaku",
+        "lat": 34.65222,
+        "lon": 135.50611,
+        "tag": 0
+      },
+      {
+        "name": "四天王寺|四天王寺|Shitennōji Temple",
+        "lat": 34.6539,
+        "lon": 135.51645,
+        "tag": 2
+      },
+      {
+        "name": "阿倍野海闊天空大廈|あべのハルカス|Abeno Harukas Tower",
+        "lat": 34.64595,
+        "lon": 135.51427,
+        "tag": 0
+      },
+      {
+        "name": "天王寺動物園|天王寺動物園|Tennoji Zoo",
+        "lat": 34.6526,
+        "lon": 135.508,
+        "tag": 1
+      },
+      {
+        "name": "大阪市立美術館|大阪市立美術館|Osaka City Museum of Fine Arts",
+        "lat": 34.65011,
+        "lon": 135.51053,
+        "tag": 2
+      },
+      {
+        "name": "世界大溫泉|スパワールド|Spa World",
+        "lat": 34.64996,
+        "lon": 135.50562,
+        "tag": 0
+      },
+      {
+        "name": "阿倍野商場|あべのキューズモール|Abeno Q's Mall",
+        "lat": 34.64497,
+        "lon": 135.51158,
+        "tag": 0
+      },
+      {
+        "name": "國立國際美術館|国立国際美術館|National Museum of Art",
+        "lat": 34.6913,
+        "lon": 135.492,
+        "tag": 2
+      },
+      {
+        "name": "中之島美術館|中之島美術館|Nakanoshima Museum",
+        "lat": 34.6923,
+        "lon": 135.4905,
+        "tag": 2
+      },
+      {
+        "name": "渡邊橋|渡辺橋|Watanabe Bridge",
+        "lat": 34.694,
+        "lon": 135.496,
+        "tag": 1
+      },
+      {
+        "name": "大江橋|大江橋|Oe Bridge",
+        "lat": 34.6942,
+        "lon": 135.5,
+        "tag": 1
+      },
+      {
+        "name": "天神橋筋商店街|天神橋筋商店街|Tenjinbashisuji",
+        "lat": 34.695,
+        "lon": 135.512,
+        "tag": 0
+      },
+      {
+        "name": "天神橋|天神橋|Tenjin Bridge",
+        "lat": 34.692,
+        "lon": 135.5122,
+        "tag": 1
+      },
+      {
+        "name": "大阪站|大阪駅|Osaka Station",
+        "lat": 34.7021,
+        "lon": 135.4958,
+        "tag": 0
+      },
+      {
+        "name": "大阪前鋒館|グランフロント大阪|Grand Front Osaka",
+        "lat": 34.705,
+        "lon": 135.494,
+        "tag": 0
+      },
+      {
+        "name": "梅北公園|うめきた公園|Umekita Park",
+        "lat": 34.7052,
+        "lon": 135.491,
+        "tag": 1
+      },
+      {
+        "name": "梅田摩天輪|HEP FIVE|HEP FIVE",
+        "lat": 34.7037,
+        "lon": 135.5001,
+        "tag": 0
+      },
+      {
+        "name": "阪急三番街|阪急三番街|Hankyu Sanbangai",
+        "lat": 34.7036,
+        "lon": 135.4985,
+        "tag": 0
+      },
+      {
+        "name": "阪神梅田|阪神梅田|Hanshin Umeda",
+        "lat": 34.7,
+        "lon": 135.4983,
+        "tag": 0
+      },
+      {
+        "name": "難波橋北岸|北浜の川辺|Kitahama Riverside",
+        "lat": 34.6938,
+        "lon": 135.5085,
+        "tag": 1
+      },
+      {
+        "name": "大阪城西之丸庭園|西の丸庭園|Nishinomaru Garden",
+        "lat": 34.6902,
+        "lon": 135.5251,
+        "tag": 1
+      },
+      {
+        "name": "大阪城天守閣|大阪城天守閣|Osaka Castle",
+        "lat": 34.6873,
+        "lon": 135.5262,
+        "tag": 2
+      },
+      {
+        "name": "大手門|大手門|Otemon Gate",
+        "lat": 34.6855,
+        "lon": 135.521,
+        "tag": 2
+      },
+      {
+        "name": "大阪歷史博物館|大阪歴史博物館|Osaka History Museum",
+        "lat": 34.6827,
+        "lon": 135.5206,
+        "tag": 2
+      },
+      {
+        "name": "戎橋|戎橋|Ebisu Bridge",
+        "lat": 34.6687,
+        "lon": 135.5013,
+        "tag": 0
+      },
+      {
+        "name": "道頓堀|道頓堀|Dotonbori",
+        "lat": 34.6685,
+        "lon": 135.503,
+        "tag": 0
+      },
+      {
+        "name": "法善寺|法善寺|Hozenji Temple",
+        "lat": 34.667,
+        "lon": 135.5026,
+        "tag": 2
+      },
+      {
+        "name": "黑門市場|黒門市場|Kuromon Market",
+        "lat": 34.6654,
+        "lon": 135.5061,
+        "tag": 0
+      },
+      {
+        "name": "難波公園|なんばパークス|Namba Parks",
+        "lat": 34.6617,
+        "lon": 135.501,
+        "tag": 0
+      },
+      {
+        "name": "難波八阪神社|難波八阪神社|Namba Yasaka",
+        "lat": 34.6617,
+        "lon": 135.4962,
+        "tag": 2
+      },
+      {
+        "name": "美國村|アメリカ村|Amerikamura",
+        "lat": 34.6716,
+        "lon": 135.4979,
+        "tag": 0
+      },
+      {
+        "name": "三角公園|三角公園|Triangle Park",
+        "lat": 34.6724,
+        "lon": 135.498,
+        "tag": 1
+      },
+      {
+        "name": "心齋橋筋|心斎橋筋|Shinsaibashi Arcade",
+        "lat": 34.6737,
+        "lon": 135.5012,
+        "tag": 0
+      },
+      {
+        "name": "靱公園|靱公園|Utsubo Park",
+        "lat": 34.6842,
+        "lon": 135.4923,
+        "tag": 1
+      },
+      {
+        "name": "慶澤園|慶沢園|Keitakuen Garden",
+        "lat": 34.6493,
+        "lon": 135.5121,
+        "tag": 1
+      },
+      {
+        "name": "天王寺公園|天王寺公園|Tennoji Park",
+        "lat": 34.6488,
+        "lon": 135.511,
+        "tag": 1
+      },
+      {
+        "name": "一心寺|一心寺|Isshinji",
+        "lat": 34.6532,
+        "lon": 135.5146,
+        "tag": 2
+      },
+      {
+        "name": "新世界|新世界|Shinsekai",
+        "lat": 34.6511,
+        "lon": 135.5057,
+        "tag": 0
+      }
+    ]
+  },
+  {
+    "stations": [
+      {
+        "name": "名古屋|名古屋|Nagoya",
+        "lat": 35.171,
+        "lon": 136.882,
+        "tag": 0
+      },
+      {
+        "name": "大須觀音|大須観音|Osu Kannon",
+        "lat": 35.159,
+        "lon": 136.899,
+        "tag": 0
+      },
+      {
+        "name": "名古屋城|名古屋城|Nagoya Castle",
+        "lat": 35.181,
+        "lon": 136.905,
+        "tag": 0
+      },
+      {
+        "name": "伏見|伏見|Fushimi",
+        "lat": 35.1685,
+        "lon": 136.898,
+        "tag": 0
+      },
+      {
+        "name": "上前津|上前津|Kamimaezu",
+        "lat": 35.159,
+        "lon": 136.9065,
+        "tag": 0
+      }
+    ],
+    "places": [
+      {
+        "name": "名古屋站|名古屋駅|Nagoya Station",
+        "lat": 35.17077,
+        "lon": 136.8816,
+        "tag": 0
+      },
+      {
+        "name": "豐田產業技術紀念館|トヨタ産業技術記念館|Toyota Commemorative Museum of Industry and Technology",
+        "lat": 35.1832,
+        "lon": 136.876,
+        "tag": 2
+      },
+      {
+        "name": "名古屋市美術館|名古屋市美術館|Nagoya City Art Museum",
+        "lat": 35.16389,
+        "lon": 136.90111,
+        "tag": 2
+      },
+      {
+        "name": "名古屋城|名古屋城|Nagoya Castle",
+        "lat": 35.18556,
+        "lon": 136.89861,
+        "tag": 2
+      },
+      {
+        "name": "白川公園|白川公園|Shirakawa Park",
+        "lat": 35.16399,
+        "lon": 136.90002,
+        "tag": 1
+      },
+      {
+        "name": "名古屋市科學館|名古屋市科学館|Nagoya City Science Museum",
+        "lat": 35.16477,
+        "lon": 136.89967,
+        "tag": 2
+      },
+      {
+        "name": "大須觀音|大須観音|Ōsu Kannon Temple",
+        "lat": 35.1598,
+        "lon": 136.9,
+        "tag": 2
+      },
+      {
+        "name": "文化之路|文化のみち|Bunka no Michi (Cultural Path)",
+        "lat": 35.18039,
+        "lon": 136.91866,
+        "tag": 2
+      },
+      {
+        "name": "則武之森|ノリタケの森|Noritake Garden",
+        "lat": 35.17987,
+        "lon": 136.88159,
+        "tag": 1
+      },
+      {
+        "name": "萬松寺|万松寺|Banshō-ji Temple",
+        "lat": 35.15917,
+        "lon": 136.90472,
+        "tag": 2
+      },
+      {
+        "name": "大須商店街|大須商店街|Ōsu Shopping Arcade",
+        "lat": 35.15899,
+        "lon": 136.90342,
+        "tag": 0
+      },
+      {
+        "name": "中部廣場|ミッドランドスクエア|Midland Square",
+        "lat": 35.1702,
+        "lon": 136.8849,
+        "tag": 0
+      },
+      {
+        "name": "螺旋塔|スパイラルタワーズ|Spiral Towers",
+        "lat": 35.1701,
+        "lon": 136.8874,
+        "tag": 0
+      },
+      {
+        "name": "大名古屋大廈|大名古屋ビルヂング|Dai Nagoya Building",
+        "lat": 35.1725,
+        "lon": 136.884,
+        "tag": 0
+      },
+      {
+        "name": "JR門樓|JRゲートタワー|JR Gate Tower",
+        "lat": 35.173,
+        "lon": 136.8811,
+        "tag": 0
+      },
+      {
+        "name": "JP名古屋塔|JPタワー名古屋|JP Tower",
+        "lat": 35.1742,
+        "lon": 136.882,
+        "tag": 0
+      },
+      {
+        "name": "國際中心|国際センター|International Center",
+        "lat": 35.1716,
+        "lon": 136.8892,
+        "tag": 0
+      },
+      {
+        "name": "四間道|四間道|Shikemichi",
+        "lat": 35.1755,
+        "lon": 136.8903,
+        "tag": 0
+      },
+      {
+        "name": "圓頓寺商店街|円頓寺商店街|Endoji Arcade",
+        "lat": 35.1768,
+        "lon": 136.8893,
+        "tag": 0
+      },
+      {
+        "name": "櫻橋|桜橋|Sakura Bridge",
+        "lat": 35.172,
+        "lon": 136.8934,
+        "tag": 1
+      },
+      {
+        "name": "納屋橋|納屋橋|Naya Bridge",
+        "lat": 35.1682,
+        "lon": 136.8929,
+        "tag": 1
+      },
+      {
+        "name": "御園座|御園座|Misonoza",
+        "lat": 35.1696,
+        "lon": 136.8972,
+        "tag": 2
+      },
+      {
+        "name": "電氣科學館|でんきの科学館|Electricity Museum",
+        "lat": 35.1691,
+        "lon": 136.8981,
+        "tag": 2
+      },
+      {
+        "name": "下園公園|下園公園|Shimozono Park",
+        "lat": 35.1677,
+        "lon": 136.896,
+        "tag": 1
+      },
+      {
+        "name": "榮三越|栄三越|Sakae Mitsukoshi",
+        "lat": 35.1687,
+        "lon": 136.9065,
+        "tag": 0
+      },
+      {
+        "name": "拉席克|ラシック|Lachic",
+        "lat": 35.1675,
+        "lon": 136.9075,
+        "tag": 0
+      },
+      {
+        "name": "松坂屋|松坂屋|Matsuzakaya",
+        "lat": 35.1654,
+        "lon": 136.908,
+        "tag": 0
+      },
+      {
+        "name": "名古屋PARCO|名古屋パルコ|Nagoya Parco",
+        "lat": 35.1637,
+        "lon": 136.9077,
+        "tag": 0
+      },
+      {
+        "name": "久屋廣場|久屋広場|Hisaya Square",
+        "lat": 35.1622,
+        "lon": 136.9104,
+        "tag": 1
+      },
+      {
+        "name": "仁王門通|仁王門通|Niomon Street",
+        "lat": 35.1587,
+        "lon": 136.9014,
+        "tag": 0
+      },
+      {
+        "name": "大須演藝場|大須演芸場|Osu Engeijo",
+        "lat": 35.1585,
+        "lon": 136.9035,
+        "tag": 0
+      },
+      {
+        "name": "大須三輪神社|三輪神社|Miwa Shrine",
+        "lat": 35.1602,
+        "lon": 136.9043,
+        "tag": 2
+      },
+      {
+        "name": "大須富士淺間神社|富士浅間神社|Fuji Sengen Shrine",
+        "lat": 35.1607,
+        "lon": 136.9036,
+        "tag": 2
+      },
+      {
+        "name": "招財貓廣場|招き猫広場|Lucky Cat Square",
+        "lat": 35.1585,
+        "lon": 136.9057,
+        "tag": 0
+      },
+      {
+        "name": "上前津街角|上前津交差点|Kamimaezu Crossing",
+        "lat": 35.1574,
+        "lon": 136.9073,
+        "tag": 0
+      },
+      {
+        "name": "名古屋市役所|名古屋市役所|Nagoya City Hall",
+        "lat": 35.1807,
+        "lon": 136.9051,
+        "tag": 2
+      },
+      {
+        "name": "愛知縣廳|愛知県庁|Aichi Prefectural Office",
+        "lat": 35.1801,
+        "lon": 136.905,
+        "tag": 2
+      },
+      {
+        "name": "二之丸庭園|二之丸庭園|Ninomaru Garden",
+        "lat": 35.1848,
+        "lon": 136.9045,
+        "tag": 1
+      },
+      {
+        "name": "金鯱橫丁|金シャチ横丁|Kinshachi Yokocho",
+        "lat": 35.1833,
+        "lon": 136.9001,
+        "tag": 0
+      },
+      {
+        "name": "名城公園|名城公園|Meijo Park",
+        "lat": 35.1897,
+        "lon": 136.9042,
+        "tag": 1
+      },
+      {
+        "name": "愛知縣圖書館|愛知県図書館|Aichi Library",
+        "lat": 35.1796,
+        "lon": 136.8977,
+        "tag": 2
+      },
+      {
+        "name": "久屋大通公園魚之棚|魚ノ棚通|Uonotana Street",
+        "lat": 35.1793,
+        "lon": 136.9085,
+        "tag": 1
+      },
+      {
+        "name": "市政資料館|市政資料館|City Archives",
+        "lat": 35.1802,
+        "lon": 136.9112,
+        "tag": 2
+      },
+      {
+        "name": "二葉館|二葉館|Futaba Museum",
+        "lat": 35.1814,
+        "lon": 136.9154,
+        "tag": 2
+      }
+    ]
+  }
+]

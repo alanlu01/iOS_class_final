@@ -103,12 +103,12 @@ struct Root: View {
                 selected = w
               } label: {
                 VStack(alignment: .leading, spacing: 9) {
-                  Cover(route: w.route, height: 172)
-                  Text(l(w.route.title)).font(.title3)
+                  PhotoCover(w: w, height: 172)
+                  Text(w.title(l)).font(.title3)
                   HStack {
                     Text(w.date, format: .dateTime.year().month().day().hour().minute())
                     Spacer()
-                    Text(w.finished ? l("已完成", "完了", "Complete") : "\(w.step) / 3")
+                    Text(w.finished ? l("已完成", "完了", "Complete") : "\(w.step) / \(w.count)")
                   }.font(.caption).foregroundStyle(.secondary)
                 }
               }.buttonStyle(.plain)
@@ -127,10 +127,17 @@ struct Root: View {
         pending = nil
       }
     ) {
-      Drift(r: route, l: l) { plan in
+      Drift(
+        r: route, l: l,
+        history: Array(
+          Set(
+            walks.filter { $0.city == city && $0.finished }.prefix(4).flatMap {
+              $0.plan?.ids ?? [0, 1, 2]
+            }))
+      ) { plan in
         let w = Walk(city, owner: owner)
         do {
-          w.itinerary = try JSONEncoder().encode(plan)
+          try w.install(plan)
           db.insert(w)
           try db.save()
           pending = w

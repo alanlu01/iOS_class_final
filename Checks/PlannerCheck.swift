@@ -3,6 +3,15 @@ import MapKit
 @main struct Check {
   static func main() async throws {
     for r in Route.all {
+      precondition(r.pool.count >= 50 && Set(r.pool.map(\.id)).count == r.pool.count)
+      for point in [r.origin] + r.catalog.stations.map(\.point) {
+        var settings = Preferences()
+        settings.minutes = 180
+        let list = Planner.options(r, settings, origin: point, previous: nil, step: 0)
+        precondition(!list.isEmpty)
+        precondition(Set(list.map { $0.ids.sorted() }).count == list.count)
+        for plan in list { precondition(plan.ids.count == 8 && plan.minutes <= 180) }
+      }
       var p = Preferences()
       for mins in [60, 90, 120, 180] {
         p.minutes = mins
@@ -14,11 +23,11 @@ import MapKit
             precondition(!options.isEmpty)
             for o in options {
               precondition(
-                o.minutes <= mins && Set(o.ids).count == 3
+                o.minutes <= mins && Set(o.ids).count == p.number
                   && o.ids.allSatisfy { r.allowance[$0] == 0 })
             }
             let first = options[0]
-            for step in 0...2 {
+            for step in first.ids.indices {
               let origin = step == 0 ? r.origin.coordinate : r.pool[first.ids[step - 1]].location
               let new = Planner.options(
                 r, p, origin: CLLocation(latitude: origin.latitude, longitude: origin.longitude),
@@ -34,10 +43,20 @@ import MapKit
       }
       let start = Preferences.Start(r.origin)
       p.start = start
+      p.count = 3
       p.budget = r.id < 2 ? 500 : 1500
       p.calm = false
       let paid = Planner.options(r, p, origin: start.point, previous: nil, step: 0)
-      precondition(paid.contains { route in route.ids.contains { r.allowance[$0] > 0 } })
+      precondition(!paid.isEmpty)
+      let paidIndex = r.allowance.firstIndex(where: { $0 > 0 })!
+      let target = r.pool[paidIndex].location
+      var visit = p
+      visit.count = 2
+      visit.interest = r.tags[paidIndex]
+      let nearby = Planner.options(
+        r, visit, origin: CLLocation(latitude: target.latitude, longitude: target.longitude),
+        previous: nil, step: 0)
+      precondition(nearby.contains { $0.ids.contains(paidIndex) })
       for option in paid {
         precondition(option.ids.reduce(0) { $0 + r.allowance[$1] } <= p.budget)
         let saved = try JSONEncoder().encode(option)

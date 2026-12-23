@@ -25,6 +25,9 @@ final class WalkTests: XCTestCase {
     for _ in 0..<3 { app.buttons["next"].tap() }
     XCTAssertTrue(app.buttons["export"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.staticTexts["Blue"].exists)
+    capture("Journal")
+    app.buttons["pdf"].tap()
+    XCTAssertTrue(app.descendants(matching: .any)["sharePDF"].waitForExistence(timeout: 6))
     app.buttons["export"].tap()
     XCTAssertTrue(app.descendants(matching: .any)["shareZip"].waitForExistence(timeout: 5))
     app.buttons["close"].tap()
@@ -56,6 +59,7 @@ extension WalkTests {
     app.buttons["reveal"].tap()
     let stop = app.staticTexts["stop"]
     XCTAssertTrue(stop.waitForExistence(timeout: 8))
+    capture("Offline")
     let first = stop.label
     let next = app.buttons["next"]
     if !next.isHittable { app.swipeUp() }
@@ -78,6 +82,7 @@ extension WalkTests {
       next.tap()
     }
     XCTAssertTrue(app.buttons["export"].waitForExistence(timeout: 6))
+    app.swipeUp()
     XCTAssertTrue(app.staticTexts["01   " + first].exists)
     XCTAssertTrue(app.staticTexts["02   " + after].exists)
   }
@@ -103,6 +108,8 @@ extension WalkTests {
     capture("Plan")
     app.buttons["reveal"].tap()
     XCTAssertTrue(app.buttons["reroute"].waitForExistence(timeout: 8))
+    XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
+    Thread.sleep(forTimeInterval: 1)
     capture("FirstStop")
   }
 
@@ -111,5 +118,31 @@ extension WalkTests {
     attachment.name = name
     attachment.lifetime = .keepAlways
     add(attachment)
+  }
+}
+
+extension WalkTests {
+  @MainActor func testLongWalk() {
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-owner", UUID().uuidString, "-testOffline"]
+    app.launch()
+    XCTAssertTrue(app.buttons["city2"].waitForExistence(timeout: 20))
+    app.buttons["city2"].tap()
+    app.buttons["drift"].tap()
+    app.buttons["180 分"].tap()
+    let generate = app.buttons["generate"]
+    if !generate.isHittable { app.swipeUp() }
+    generate.tap()
+    XCTAssertTrue(app.buttons["reveal"].waitForExistence(timeout: 10))
+    app.buttons["reveal"].tap()
+    XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 8))
+    for i in 0..<8 {
+      if i == 6 { capture("Eight") }
+      app.buttons["next"].tap()
+    }
+    XCTAssertTrue(app.buttons["pdf"].waitForExistence(timeout: 6))
+    app.buttons["pdf"].tap()
+    XCTAssertTrue(app.descendants(matching: .any)["sharePDF"].waitForExistence(timeout: 6))
   }
 }

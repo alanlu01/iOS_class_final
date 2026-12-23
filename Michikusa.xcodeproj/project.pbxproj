@@ -8,16 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		0645F4E4759188D0CFB645C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 77CCFB10813AA8DAB5350887 /* Assets.xcassets */; };
+		0B2D3295864E4FA0F847CDA5 /* Places.json in Resources */ = {isa = PBXBuildFile; fileRef = 52C1F9BE6C9DD6FE7EE365A8 /* Places.json */; };
 		0D968DB0420886049573CA9E /* WalkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346BC44726E1A68CED94D6B8 /* WalkTests.swift */; };
 		17C3C31EB9D725370D72A7C6 /* Planner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289D474DC16A2C87CED1E381 /* Planner.swift */; };
 		2F3B946D06DAB58A0C1C7BE8 /* Routes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4AC953BA410270604D4EA96 /* Routes.swift */; };
 		3AD7CDA06210ADFFF5D4A2F1 /* city0.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D0CF49DE8AC254C153446E62 /* city0.jpg */; };
+		53BF8359E09DC23B077BC3A6 /* Field.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0866891CB9ED8B903E66736 /* Field.swift */; };
 		6791E6B0AA9F5705D2086954 /* WalkPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126C144E6F85D316207D582B /* WalkPage.swift */; };
 		6A5D384C6C68261ADA8C9248 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9FB12B3A7AD0542DA34C68E /* Drift.swift */; };
 		6BE081939A6CD80E02526C9B /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C19C0479A9D740F62D377D4 /* App.swift */; };
 		7250BEA2B2513BE664F7E9E8 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 5223EA440B9960133C0BD39B /* ZIPFoundation */; };
+		8AAC5A39DCDBF147C076C9D7 /* JournalPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA6A78474E9C0245D089AAE /* JournalPDF.swift */; };
 		8BCC68E69338253342F25F78 /* city1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1AED9E2F75B7047D86B91822 /* city1.jpg */; };
 		8FE5598D8BFA8FC88C05E675 /* city2.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 85B10D2F8641D456E72C77BD /* city2.jpg */; };
+		A9F7810069F5CB62EA889A39 /* JournalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAD8311FBF7B292332FF09F /* JournalTests.swift */; };
 		CF7966009C104B1EA455D070 /* city3.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4C948F2580F9EA982E2FF2A4 /* city3.jpg */; };
 		DA1150EF4865E8D90C66B6C6 /* city4.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9BC2A978F899352D7FE03892 /* city4.jpg */; };
 		E4A7F6403578444D84FEE7D0 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E53ACE6D2A68BF3BB85BF5B /* Settings.swift */; };
@@ -31,22 +35,34 @@
 			remoteGlobalIDString = 83A45B9951C7D6C563E31EB2;
 			remoteInfo = Michikusa;
 		};
+		FD25F8D331327E436730AEAA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F31F309B31BF79CBFC9B5432 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83A45B9951C7D6C563E31EB2;
+			remoteInfo = Michikusa;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		02A990707AF211EEC4884721 /* Michikusa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Michikusa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0AA6A78474E9C0245D089AAE /* JournalPDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPDF.swift; sourceTree = "<group>"; };
 		126C144E6F85D316207D582B /* WalkPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkPage.swift; sourceTree = "<group>"; };
 		1AED9E2F75B7047D86B91822 /* city1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city1.jpg; sourceTree = "<group>"; };
 		289D474DC16A2C87CED1E381 /* Planner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Planner.swift; sourceTree = "<group>"; };
+		31242BD9A3732432E32736AE /* JournalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JournalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		346BC44726E1A68CED94D6B8 /* WalkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkTests.swift; sourceTree = "<group>"; };
 		3E53ACE6D2A68BF3BB85BF5B /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		4C19C0479A9D740F62D377D4 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		4C948F2580F9EA982E2FF2A4 /* city3.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city3.jpg; sourceTree = "<group>"; };
+		52C1F9BE6C9DD6FE7EE365A8 /* Places.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Places.json; sourceTree = "<group>"; };
 		77CCFB10813AA8DAB5350887 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		81BE15FD5CE428EFF9A31965 /* WalkTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		85B10D2F8641D456E72C77BD /* city2.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city2.jpg; sourceTree = "<group>"; };
 		9402DC2514AEC019073FFA12 /* Michikusa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Michikusa.entitlements; sourceTree = "<group>"; };
 		9BC2A978F899352D7FE03892 /* city4.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city4.jpg; sourceTree = "<group>"; };
+		BEAD8311FBF7B292332FF09F /* JournalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTests.swift; sourceTree = "<group>"; };
+		D0866891CB9ED8B903E66736 /* Field.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Field.swift; sourceTree = "<group>"; };
 		D0CF49DE8AC254C153446E62 /* city0.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city0.jpg; sourceTree = "<group>"; };
 		D4AC953BA410270604D4EA96 /* Routes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Routes.swift; sourceTree = "<group>"; };
 		E9FB12B3A7AD0542DA34C68E /* Drift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drift.swift; sourceTree = "<group>"; };
@@ -75,7 +91,10 @@
 				4C948F2580F9EA982E2FF2A4 /* city3.jpg */,
 				9BC2A978F899352D7FE03892 /* city4.jpg */,
 				E9FB12B3A7AD0542DA34C68E /* Drift.swift */,
+				D0866891CB9ED8B903E66736 /* Field.swift */,
+				0AA6A78474E9C0245D089AAE /* JournalPDF.swift */,
 				9402DC2514AEC019073FFA12 /* Michikusa.entitlements */,
+				52C1F9BE6C9DD6FE7EE365A8 /* Places.json */,
 				289D474DC16A2C87CED1E381 /* Planner.swift */,
 				D4AC953BA410270604D4EA96 /* Routes.swift */,
 				3E53ACE6D2A68BF3BB85BF5B /* Settings.swift */,
@@ -87,6 +106,7 @@
 		5EEB454BF51E2A884619BE2B /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				31242BD9A3732432E32736AE /* JournalTests.xctest */,
 				02A990707AF211EEC4884721 /* Michikusa.app */,
 				81BE15FD5CE428EFF9A31965 /* WalkTests.xctest */,
 			);
@@ -106,13 +126,40 @@
 			children = (
 				2A3FA0C4937119790E11E861 /* Michikusa */,
 				682FDA85310842F2340620CF /* Tests */,
+				CFFB596F6F1EF5356127D250 /* UnitTests */,
 				5EEB454BF51E2A884619BE2B /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		CFFB596F6F1EF5356127D250 /* UnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				BEAD8311FBF7B292332FF09F /* JournalTests.swift */,
+			);
+			path = UnitTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		53D3B2C0CEF43F60DA3C587F /* JournalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 650496C7BE5D1019990FF395 /* Build configuration list for PBXNativeTarget "JournalTests" */;
+			buildPhases = (
+				E37C91929DE4A98FDE5343C7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				04BCCCEEB7B4EA3D2FA01B95 /* PBXTargetDependency */,
+			);
+			name = JournalTests;
+			packageProductDependencies = (
+			);
+			productName = JournalTests;
+			productReference = 31242BD9A3732432E32736AE /* JournalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		83A45B9951C7D6C563E31EB2 /* Michikusa */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5685B151B429864E0CDC4261 /* Build configuration list for PBXNativeTarget "Michikusa" */;
@@ -183,6 +230,7 @@
 			projectRoot = "";
 			targets = (
 				83A45B9951C7D6C563E31EB2 /* Michikusa */,
+				53D3B2C0CEF43F60DA3C587F /* JournalTests */,
 				83F59E90192B370B1FF3FFCF /* WalkTests */,
 			);
 		};
@@ -194,6 +242,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0645F4E4759188D0CFB645C6 /* Assets.xcassets in Resources */,
+				0B2D3295864E4FA0F847CDA5 /* Places.json in Resources */,
 				3AD7CDA06210ADFFF5D4A2F1 /* city0.jpg in Resources */,
 				8BCC68E69338253342F25F78 /* city1.jpg in Resources */,
 				8FE5598D8BFA8FC88C05E675 /* city2.jpg in Resources */,
@@ -219,6 +268,8 @@
 			files = (
 				6BE081939A6CD80E02526C9B /* App.swift in Sources */,
 				6A5D384C6C68261ADA8C9248 /* Drift.swift in Sources */,
+				53BF8359E09DC23B077BC3A6 /* Field.swift in Sources */,
+				8AAC5A39DCDBF147C076C9D7 /* JournalPDF.swift in Sources */,
 				17C3C31EB9D725370D72A7C6 /* Planner.swift in Sources */,
 				2F3B946D06DAB58A0C1C7BE8 /* Routes.swift in Sources */,
 				E4A7F6403578444D84FEE7D0 /* Settings.swift in Sources */,
@@ -226,9 +277,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E37C91929DE4A98FDE5343C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9F7810069F5CB62EA889A39 /* JournalTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		04BCCCEEB7B4EA3D2FA01B95 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83A45B9951C7D6C563E31EB2 /* Michikusa */;
+			targetProxy = FD25F8D331327E436730AEAA /* PBXContainerItemProxy */;
+		};
 		08C4A790C8D9261C8771CFD9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 83A45B9951C7D6C563E31EB2 /* Michikusa */;
@@ -244,7 +308,7 @@
 				CODE_SIGN_ENTITLEMENTS = Michikusa/Michikusa.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_CFBundleDisplayName = "道草";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "以目前位置規劃散步起點。現在地を出発点にします。Use your location to plan a walk.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "規劃起點或依選擇記錄散步足跡。出発点と任意の歩行記録に使用。Plan your start or record an optional walk trace.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
@@ -258,6 +322,40 @@
 			};
 			name = Release;
 		};
+		2D24E4B18934670F68D33EF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alanlu01.journalTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Michikusa.app/Michikusa";
+			};
+			name = Release;
+		};
+		6A76A59D309DE79AD3720A9B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alanlu01.journalTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Michikusa.app/Michikusa";
+			};
+			name = Debug;
+		};
 		780F776C28447CA3CEA36AF4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -265,7 +363,7 @@
 				CODE_SIGN_ENTITLEMENTS = Michikusa/Michikusa.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_CFBundleDisplayName = "道草";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "以目前位置規劃散步起點。現在地を出発点にします。Use your location to plan a walk.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "規劃起點或依選擇記錄散步足跡。出発点と任意の歩行記録に使用。Plan your start or record an optional walk trace.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
@@ -313,6 +411,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -331,6 +430,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -411,6 +511,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -423,6 +524,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -451,6 +553,15 @@
 			buildConfigurations = (
 				780F776C28447CA3CEA36AF4 /* Debug */,
 				2A7597E4690477A8E856B967 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		650496C7BE5D1019990FF395 /* Build configuration list for PBXNativeTarget "JournalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A76A59D309DE79AD3720A9B /* Debug */,
+				2D24E4B18934670F68D33EF3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
