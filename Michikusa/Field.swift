@@ -71,9 +71,82 @@ extension Walk {
     }
   }
 }
+extension Stop {
+  var coordinates: String {
+    String(format: "%.5f° N   %.5f° E", location.latitude, location.longitude)
+  }
+}
+
+/// Only request imagery for the revealed stop. Keep MapKit attribution visible.
+struct StopScene: View {
+  let stop: Stop
+  let l: Language
+  let height: CGFloat
+  var showCoordinates = false
+  var canRetry = true
+  @State private var retry = 0
+  @State private var failed = false
+  @State private var scene: MKLookAroundScene?
+  @State private var loading = true
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Group {
+        if scene != nil {
+          LookAroundPreview(
+            initialScene: scene, allowsNavigation: false, showsRoadLabels: false,
+            pointsOfInterest: .excludingAll)
+        } else if loading {
+          ZStack {
+            ink.opacity(0.045)
+            ProgressView()
+          }
+        } else {
+          Map(
+            initialPosition: .region(
+              MKCoordinateRegion(
+                center: stop.location, latitudinalMeters: 170, longitudinalMeters: 170)),
+            interactionModes: []
+          ) {
+            Marker(l(stop.name), coordinate: stop.location).tint(rust)
+          }.mapStyle(.imagery(elevation: .flat)).allowsHitTesting(false)
+        }
+      }.frame(height: height).clipped()
+      HStack {
+        Text(showCoordinates ? stop.coordinates : l(stop.name)).lineLimit(1)
+          .accessibilityIdentifier("sceneStop")
+        Spacer()
+        Text(
+          loading
+            ? l("載入中", "読み込み中", "Loading")
+            : scene == nil
+              ? l("空拍圖", "航空写真", "Aerial view") : l("周邊街景", "周辺の街並み", "Nearby street view"))
+        if failed && canRetry {
+          Button(l("重試", "再試行", "Retry")) { retry += 1 }.foregroundStyle(rust)
+        }
+      }.font(.caption2).foregroundStyle(.secondary)
+    }.task(id: retry) {
+      guard scene == nil else { return }
+      loading = true
+      failed = false
+      let request = MKLookAroundSceneRequest(coordinate: stop.location)
+      do {
+        let result = try await request.scene
+        try Task.checkCancellation()
+        scene = result
+      } catch {
+        guard !Task.isCancelled else { return }
+        failed = true
+      }
+      loading = false
+    }
+  }
+}
 struct PhotoCover: View {
+  let l: Language
   let w: Walk
   let height: CGFloat
+  var thumbnail = false
   var body: some View {
     if let photo = w.cover, let image = UIImage(data: photo) {
       GeometryReader { geo in
@@ -81,8 +154,9 @@ struct PhotoCover: View {
           width: geo.size.width, height: height
         ).clipped()
       }.frame(height: height).allowsHitTesting(false)
-    } else {
-      Cover(route: w.route, height: height).allowsHitTesting(false)
+    } else if let first = w.route.stops.first {
+      StopScene(stop: first, l: l, height: height, canRetry: !thumbnail).id(first.coordinates)
+        .allowsHitTesting(!thumbnail)
     }
   }
 }
@@ -132,31 +206,18 @@ struct Chapter: View {
   let l: Language
   var body: some View {
     let s = w.route.stops[index]
-    ZStack(alignment: .bottomLeading) {
+    VStack(alignment: .leading, spacing: 8) {
       if let img = UIImage(data: w.photos[index]) {
-        GeometryReader { g in
-          Image(uiImage: img).resizable().scaledToFill().frame(width: g.size.width, height: 242)
-            .clipped()
-        }.frame(height: 242)
+        Color.clear.frame(height: 202).overlay {
+          Image(uiImage: img).resizable().scaledToFill()
+        }.clipped()
       } else {
-        Cover(route: w.route, height: 242)
+        StopScene(stop: s, l: l, height: 202, showCoordinates: true).id(s.coordinates)
       }
-      LinearGradient(colors: [.clear, .black.opacity(0.77)], startPoint: .top, endPoint: .bottom)
-      VStack(alignment: .leading, spacing: 8) {
-        Text(w.route.roman + "    /    " + String(format: "%02d", index + 1)).font(
-          .caption.monospaced()
-        ).tracking(2)
-        Text(l(s.name)).font(.custom("HiraMinProN-W6", size: 30, relativeTo: .title))
-          .accessibilityIdentifier("stop")
-        Text((l == .en ? Language.ja : Language.en)(s.name)).font(.subheadline).tracking(1)
-      }.foregroundStyle(.white).padding(20)
-    }.frame(height: 242).clipped().overlay(alignment: .topTrailing) {
-      if w.photos[index].isEmpty {
-        Text(l("城市封面", "街の表紙", "City cover")).font(.caption2).padding(.horizontal, 9).padding(
-          .vertical, 5
-        ).background(paper.opacity(0.9)).padding(12)
-      }
-    }.allowsHitTesting(false)
+      Text(l(s.name)).font(.custom("HiraMinProN-W6", size: 28, relativeTo: .title))
+        .accessibilityIdentifier("stop")
+      Text((l == .en ? Language.ja : Language.en)(s.name)).font(.subheadline).tracking(1)
+    }
     HStack(spacing: 5) {
       ForEach(0..<w.count, id: \.self) { i in
         Rectangle().fill(i <= index ? rust : ink.opacity(0.13)).frame(height: 3)

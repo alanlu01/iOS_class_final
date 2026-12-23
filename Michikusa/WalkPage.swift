@@ -267,13 +267,18 @@ struct WalkPage: View {
       Button(l("儲存", "保存", "Save")) { if save() { editing = false } }.disabled(loading || busy)
     }
     if !editing {
-      PhotoCover(w: w, height: w.layout == 1 ? 330 : 190)
+      PhotoCover(l: l, w: w, height: w.layout == 1 ? 330 : 190)
       Footprints(w: w, l: l)
     }
     ForEach(0..<w.count, id: \.self) { i in
       Divider()
       if let times = w.times, times.count == w.count { Text(times[i], style: .time).captionStyle() }
       Text("0\(i+1)   " + l(route.stops[i].name)).font(.headline)
+      if !editing && w.gallery(i).isEmpty && (i > 0 || w.cover != nil) {
+        DisclosureGroup(l("看看周邊", "周辺を見る", "View surroundings")) {
+          StopScene(stop: route.stops[i], l: l, height: 188).id(route.stops[i].id)
+        }
+      }
       Entry(w: w, index: i, l: l, editable: editing, loading: $loading, error: $error)
     }
   }

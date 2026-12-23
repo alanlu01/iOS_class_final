@@ -1,6 +1,15 @@
 import XCTest
 
 final class WalkTests: XCTestCase {
+  @MainActor func testGuestLoginEntry() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-owner", ""]
+    app.launch()
+    XCTAssertTrue(app.buttons["city0"].waitForExistence(timeout: 20))
+    app.tabBars.buttons.element(boundBy: 3).tap()
+    XCTAssertTrue(app.descendants(matching: .any)["appleLogin"].waitForExistence(timeout: 6))
+  }
+
   @MainActor func testWalk() throws {
     continueAfterFailure = false
     let app = XCUIApplication()
@@ -25,6 +34,7 @@ final class WalkTests: XCTestCase {
     for _ in 0..<3 { app.buttons["next"].tap() }
     XCTAssertTrue(app.buttons["export"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.staticTexts["Blue"].exists)
+    Thread.sleep(forTimeInterval: 5)
     capture("Journal")
     app.buttons["pdf"].tap()
     XCTAssertTrue(app.descendants(matching: .any)["sharePDF"].waitForExistence(timeout: 6))
@@ -65,11 +75,14 @@ extension WalkTests {
     if !next.isHittable { app.swipeUp() }
     next.tap()
     let before = stop.label
+    let coordinates = app.staticTexts["sceneStop"].label
     XCTAssertNotEqual(first, before)
     app.buttons["reroute"].tap()
     let after = stop.label
     XCTAssertNotEqual(after, before)
     XCTAssertNotEqual(after, first)
+    XCTAssertNotEqual(app.staticTexts["sceneStop"].label, coordinates)
+    let replacement = app.staticTexts["sceneStop"].label
     app.buttons["close"].tap()
     app.terminate()
     app.launch()
@@ -77,6 +90,7 @@ extension WalkTests {
     app.buttons["resumeDrift"].tap()
     XCTAssertTrue(stop.waitForExistence(timeout: 6))
     XCTAssertEqual(stop.label, after)
+    XCTAssertEqual(app.staticTexts["sceneStop"].label, replacement)
     for _ in 0..<2 {
       if !next.isHittable { app.swipeUp() }
       next.tap()
@@ -109,7 +123,8 @@ extension WalkTests {
     app.buttons["reveal"].tap()
     XCTAssertTrue(app.buttons["reroute"].waitForExistence(timeout: 8))
     XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
-    Thread.sleep(forTimeInterval: 1)
+    XCTAssertTrue(app.staticTexts["sceneStop"].exists)
+    Thread.sleep(forTimeInterval: 6)
     capture("FirstStop")
   }
 

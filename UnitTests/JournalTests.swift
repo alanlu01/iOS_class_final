@@ -5,6 +5,15 @@ import XCTest
 @testable import Michikusa
 
 final class JournalTests: XCTestCase {
+  @MainActor func testStopScenes() {
+    let stops = Route.all.flatMap { $0.pool }
+    XCTAssertEqual(stops.count, 260)
+    XCTAssertEqual(Set(stops.map { $0.coordinates }).count, stops.count)
+    for r in Route.all {
+      XCTAssertEqual(Set(r.pool.map { $0.id }).count, r.pool.count)
+    }
+  }
+
   @MainActor func testAlbumAndPages() throws {
     let db = try ModelContainer(
       for: Walk.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))

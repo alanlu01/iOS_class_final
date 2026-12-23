@@ -38,7 +38,7 @@ struct Settings: View {
             } else {
               failed = true
             }
-          }.frame(height: 48)
+          }.frame(height: 48).accessibilityIdentifier("appleLogin")
           if failed { Text(l("未登入，仍使用訪客模式。", "ゲストのままです。", "Continuing as a guest.")) }
         } else {
           Button(l("登出", "ログアウト", "Sign out")) { owner = "" }

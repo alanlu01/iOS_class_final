@@ -91,7 +91,7 @@ struct Root: View {
       }
       Tab(l("手帳", "手帳", "Journal"), systemImage: "book.closed", value: 2) {
         ScrollView {
-          VStack(alignment: .leading, spacing: 24) {
+          LazyVStack(alignment: .leading, spacing: 24) {
             Text(l("散步手帳", "散歩の記録", "Journal")).font(.largeTitle)
             if walks.isEmpty {
               Text(l("走過的路，會收在這裡。", "散歩の記録がここに並びます。", "Your walks will appear here."))
@@ -103,7 +103,7 @@ struct Root: View {
                 selected = w
               } label: {
                 VStack(alignment: .leading, spacing: 9) {
-                  PhotoCover(w: w, height: 172)
+                  PhotoCover(l: l, w: w, height: 172, thumbnail: true)
                   Text(w.title(l)).font(.title3)
                   HStack {
                     Text(w.date, format: .dateTime.year().month().day().hour().minute())
