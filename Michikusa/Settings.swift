@@ -1,11 +1,9 @@
-import AuthenticationServices
 import FoundationModels
 import SwiftUI
 
 struct Settings: View {
   @Binding var l: Language
-  @Binding var owner: String
-  @State private var failed = false
+  @ObservedObject var account: FirebaseAccount
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
@@ -27,22 +25,7 @@ struct Settings: View {
           l(
             "手帳只存在這台裝置，訪客和登入帳號各自保存。", "手帳はこの端末にのみ、ゲストとアカウント別に保存します。",
             "Journals stay on this device, separately for guest and signed-in users."))
-        if owner.isEmpty {
-          SignInWithAppleButton(.signIn) { _ in
-          } onCompletion: { result in
-            if case .success(let auth) = result,
-              let credential = auth.credential as? ASAuthorizationAppleIDCredential
-            {
-              owner = credential.user
-              failed = false
-            } else {
-              failed = true
-            }
-          }.frame(height: 48).accessibilityIdentifier("appleLogin")
-          if failed { Text(l("未登入，仍使用訪客模式。", "ゲストのままです。", "Continuing as a guest.")) }
-        } else {
-          Button(l("登出", "ログアウト", "Sign out")) { owner = "" }
-        }
+        AccountPanel(account: account, l: l)
         Divider()
         Text("APPLE FOUNDATION MODELS").captionStyle()
         Text(

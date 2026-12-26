@@ -1,4 +1,3 @@
-import AuthenticationServices
 import MapKit
 import SwiftData
 import SwiftUI
@@ -51,7 +50,8 @@ struct ActionRow: View {
 }
 struct Root: View {
   @AppStorage("language") var l: Language = .zh
-  @AppStorage("owner") var owner = ""
+  @StateObject private var account = FirebaseAccount()
+  var owner: String { account.owner }
   @AppStorage("city") var city = 0
   @Query(sort: \Walk.date, order: .reverse) var all: [Walk]
   @Environment(\.modelContext) var db
@@ -111,13 +111,13 @@ struct Root: View {
                     Text(w.finished ? l("已完成", "完了", "Complete") : "\(w.step) / \(w.count)")
                   }.font(.caption).foregroundStyle(.secondary)
                 }
-              }.buttonStyle(.plain)
+              }.buttonStyle(.plain).accessibilityIdentifier("journalItem")
             }
           }.frame(maxWidth: .infinity, alignment: .leading).padding(22)
         }.page()
       }
       Tab(l("我的", "設定", "Settings"), systemImage: "person", value: 3) {
-        Settings(l: $l, owner: $owner)
+        Settings(l: $l, account: account)
       }
     }
     .sheet(
@@ -149,6 +149,11 @@ struct Root: View {
       }
     }
     .fullScreenCover(item: $selected) { w in WalkPage(w: w, l: l) }
+    .onChange(of: owner) {
+      selected = nil
+      pending = nil
+      planning = false
+    }
     .environment(\.locale, l.locale)
     .alert(l("無法儲存", "保存できません", "Could not save"), isPresented: $showError) { Button("OK") {} }
   }

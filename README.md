@@ -17,9 +17,9 @@
 
 ## 試走
 
-用 Xcode 26 或更新版本開啟 Michikusa.xcodeproj，選擇 Michikusa 與 iOS 26 以上的 iPhone。首次建置需下載 ZIPFoundation 0.9.21。專案已附 Xcode 專案檔，改動檔案結構時可用 xcodegen generate 依照 project.yml 重建。
+用 Xcode 26 或更新版本開啟 Michikusa.xcodeproj，選擇 Michikusa 與 iOS 26 以上的 iPhone。首次建置需下載 ZIPFoundation 0.9.21、Firebase iOS SDK 12.19.3 及相關套件。專案已附 Xcode 專案檔，改動檔案結構時可用 xcodegen generate 依照 project.yml 重建。
 
-1. 直接用訪客模式進入。「我的」可以切換繁體中文、日本語、English。系統相簿、Apple 登入及外部地圖的介面依系統設定。
+1. 直接用訪客模式進入。「我的」可以切換繁體中文、日本語、English。系統相簿及外部地圖的介面依系統設定。
 2. 首頁挑城市，右上角可隨機換城市。按「隨興漂流」規劃 2–8 站旅程，或按「走精選路線」依照編輯推薦散步。地圖分頁只會預覽精選路線。途中可選照片、記筆記，關閉後可從手帳續走。
 3. 完成最後一站後可從右上角修改或刪除手帳。匯出後再選「分享 ZIP」，內含 Journal.txt 和選取的縮圖 JPEG。匯出供閱讀，沒有匯入功能。
 4. 支援裝置上的 Foundation Models 時，可更換觀察提示、將筆記整理成一段可編輯文字。模型只接收文字，不使用雲端生成服務。無模型時直接使用內建提示及原筆記。
@@ -53,11 +53,23 @@
 
 ## 資料與測試
 
-SwiftData 在本機按訪客或 Apple 使用者識別碼區分手帳，沒有跨裝置同步。實機登入需在 Signing & Capabilities 指定支援 Sign in with Apple 的團隊和 App ID。此版未處理憑證撤銷，請勿作為機密資料保管工具。
+在「我的」選擇「註冊」，填寫 Email 和至少 6 個字元的密碼。註冊後會自動登入。登出後可用相同帳密登入，或填好 Email 後按「忘記密碼？寄送重設信」。註冊、登入和申請重設需要網路。
+
+Firebase Authentication 管理帳密及登入狀態。手帳、照片和足跡保存在本機，依訪客或 Firebase UID 分開顯示，登出會回到訪客模式。登入不會合併訪客手帳或同步其他裝置。舊版 Apple 登入的紀錄不會自動轉移。
+
+本專案使用 FirebaseClient.swift 內的 Firebase iOS 公開用戶端設定。另建副本時，請在自己的 Firebase 專案註冊對應 Bundle ID、啟用電子郵件和密碼登入，並替換用戶端設定。不要放入管理員金鑰或服務帳戶檔。
 
 五座城市的 260 組站點座標已檢查無重複。這次 MapKit 查詢取得 226 個街景場景，其餘 34 站可取得空拍圖。影像覆蓋範圍可能隨服務更新而變動。
 
-在專用 iPhone 模擬器執行 Product → Test。測試會切換語言和城市，以獨立使用者識別碼建立手帳，重新啟動後檢查內容和 ZIP 分享入口。另檢查換站與續走的影像座標，以及訪客能看見 Apple 登入按鈕。測試不會登入真實帳號。
+在專用 iPhone 模擬器執行 Product → Test。測試會切換語言和城市，以獨立使用者識別碼建立手帳，重新啟動後檢查內容和 ZIP 分享入口。另檢查換站與續走的影像座標，以及訪客能看見登入欄位。
+
+要執行完整帳號測試，請在專案根目錄啟動 Firebase Auth Emulator，再執行 Product → Test。
+
+```sh
+npx --yes firebase-tools@16.0.1 emulators:start --only auth --project demo-michikusa
+```
+
+未啟動時 testEmailAccount 會略過。此測試使用本機測試帳號，檢查註冊、重新開啟、登出、帳號之間的手帳隔離、重新登入與重設信請求。測試環境不寄出真實郵件。
 
 可在 macOS 26 以上用 Xcode 工具鏈單獨驗證五城候選篩選、預算與改道規則。加上 --live 會從台北北門站試跑一次自動規劃，輸出 ai 與每段 verified 狀態。
 

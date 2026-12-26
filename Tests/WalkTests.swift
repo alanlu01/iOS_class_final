@@ -3,11 +3,84 @@ import XCTest
 final class WalkTests: XCTestCase {
   @MainActor func testGuestLoginEntry() {
     let app = XCUIApplication()
-    app.launchArguments = ["-owner", ""]
+    app.launchArguments = ["-owner", UUID().uuidString]
     app.launch()
     XCTAssertTrue(app.buttons["city0"].waitForExistence(timeout: 20))
     app.tabBars.buttons.element(boundBy: 3).tap()
-    XCTAssertTrue(app.descendants(matching: .any)["appleLogin"].waitForExistence(timeout: 6))
+    XCTAssertTrue(app.textFields["email"].waitForExistence(timeout: 6))
+  }
+
+  @MainActor func testEmailAccount() async throws {
+    let url = URL(string: "http://127.0.0.1:9099/")!
+    guard let (_, response) = try? await URLSession.shared.data(from: url),
+      (response as? HTTPURLResponse)?.statusCode == 200
+    else {
+      throw XCTSkip("Start Firebase Auth Emulator on port 9099 for this test")
+    }
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-authEmulator", "-language", "繁體中文"]
+    let email = "walk" + UUID().uuidString.prefix(8).lowercased() + "@example.com"
+    let password = "walk12345"
+    func selectTab(_ index: Int) {
+      let tab = app.tabBars.buttons.element(boundBy: index)
+      XCTAssertTrue(tab.wait(for: \.isHittable, toEqual: true, timeout: 12))
+      tab.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+      if !tab.isSelected { tab.tap() }
+      XCTAssertTrue(tab.isSelected)
+    }
+    func settings() {
+      XCTAssertTrue(app.buttons["city0"].waitForExistence(timeout: 25))
+      selectTab(3)
+    }
+    func enter(_ address: String) {
+      let field = app.textFields["email"]
+      field.tap()
+      field.typeText(address)
+      let secure = app.secureTextFields["password"]
+      secure.tap()
+      secure.typeText(password + "\n")
+      XCTAssertTrue(app.buttons["logout"].waitForExistence(timeout: 12))
+      // Relaunch before visiting the journal to check the persisted session
+      // without saving test credentials in the system password manager.
+      app.terminate()
+      app.launch()
+      XCTAssertTrue(app.buttons["city0"].waitForExistence(timeout: 25))
+    }
+    app.launch()
+    settings()
+    if app.buttons["logout"].exists { app.buttons["logout"].tap() }
+    app.buttons["註冊"].tap()
+    enter(email)
+    XCTAssertTrue(app.buttons["begin"].waitForExistence(timeout: 25))
+    if !app.buttons["begin"].isHittable { app.swipeUp() }
+    app.buttons["begin"].tap()
+    XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10))
+    app.buttons["close"].tap()
+    app.terminate()
+    app.launch()
+    settings()
+    XCTAssertTrue(app.buttons["logout"].waitForExistence(timeout: 8))
+    app.buttons["logout"].tap()
+    XCTAssertTrue(app.textFields["email"].waitForExistence(timeout: 5))
+    app.buttons["註冊"].tap()
+    enter("second" + email)
+    selectTab(2)
+    XCTAssertTrue(app.staticTexts["走過的路，會收在這裡。"].waitForExistence(timeout: 5))
+    XCTAssertFalse(app.buttons["journalItem"].exists)
+    selectTab(3)
+    app.buttons["logout"].tap()
+    enter(email)
+    selectTab(2)
+    XCTAssertTrue(app.buttons["journalItem"].waitForExistence(timeout: 5))
+    selectTab(3)
+    app.buttons["logout"].tap()
+    app.textFields["email"].tap()
+    app.textFields["email"].typeText(email)
+    if !app.buttons["resetPassword"].isHittable { app.swipeUp() }
+    app.buttons["resetPassword"].tap()
+    XCTAssertTrue(app.staticTexts["authMessage"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.staticTexts["authMessage"].label.contains("重設信"))
   }
 
   @MainActor func testWalk() throws {
@@ -20,6 +93,7 @@ final class WalkTests: XCTestCase {
       app.buttons["city\(i)"].tap()
       XCTAssertTrue(app.staticTexts[["TAIPEI", "KAOHSIUNG", "TOKYO", "OSAKA", "NAGOYA"][i]].exists)
     }
+    if !app.buttons["begin"].isHittable { app.swipeUp() }
     app.buttons["begin"].tap()
     XCTAssertTrue(app.staticTexts["stop"].waitForExistence(timeout: 8))
     let note = app.descendants(matching: .any)["note"]
@@ -29,6 +103,7 @@ final class WalkTests: XCTestCase {
     app.terminate()
     app.launch()
     XCTAssertTrue(app.buttons["begin"].waitForExistence(timeout: 10))
+    if !app.buttons["begin"].isHittable { app.swipeUp() }
     app.buttons["begin"].tap()
     XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 6))
     for _ in 0..<3 { app.buttons["next"].tap() }

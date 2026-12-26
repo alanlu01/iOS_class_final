@@ -1,3 +1,6 @@
 xcuserdata/
 .DS_Store
 DerivedData/
+
+firebase-debug*.log
+GoogleService-Info.plist

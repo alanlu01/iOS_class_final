@@ -13,6 +13,7 @@
 		17C3C31EB9D725370D72A7C6 /* Planner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289D474DC16A2C87CED1E381 /* Planner.swift */; };
 		2F3B946D06DAB58A0C1C7BE8 /* Routes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4AC953BA410270604D4EA96 /* Routes.swift */; };
 		3AD7CDA06210ADFFF5D4A2F1 /* city0.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D0CF49DE8AC254C153446E62 /* city0.jpg */; };
+		46B75456707716BBA0E070C9 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 684ABD601C0EFE15C7915752 /* FirebaseAuth */; };
 		53BF8359E09DC23B077BC3A6 /* Field.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0866891CB9ED8B903E66736 /* Field.swift */; };
 		6791E6B0AA9F5705D2086954 /* WalkPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126C144E6F85D316207D582B /* WalkPage.swift */; };
 		6A5D384C6C68261ADA8C9248 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9FB12B3A7AD0542DA34C68E /* Drift.swift */; };
@@ -21,10 +22,13 @@
 		8AAC5A39DCDBF147C076C9D7 /* JournalPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA6A78474E9C0245D089AAE /* JournalPDF.swift */; };
 		8BCC68E69338253342F25F78 /* city1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1AED9E2F75B7047D86B91822 /* city1.jpg */; };
 		8FE5598D8BFA8FC88C05E675 /* city2.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 85B10D2F8641D456E72C77BD /* city2.jpg */; };
+		A4AD3B190FC932989A38DEDF /* FirebaseAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2AD0C038A509BD2E1AFF73 /* FirebaseAccount.swift */; };
+		A79E83811EA8D48CE84B8F51 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = D96821FF368EAAC11B8967F9 /* FirebaseCore */; };
 		A9F7810069F5CB62EA889A39 /* JournalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAD8311FBF7B292332FF09F /* JournalTests.swift */; };
 		CF7966009C104B1EA455D070 /* city3.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4C948F2580F9EA982E2FF2A4 /* city3.jpg */; };
 		DA1150EF4865E8D90C66B6C6 /* city4.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9BC2A978F899352D7FE03892 /* city4.jpg */; };
 		E4A7F6403578444D84FEE7D0 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E53ACE6D2A68BF3BB85BF5B /* Settings.swift */; };
+		F5F6D90284F98E62B19B9B3B /* FirebaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE8D09BF59660AC125965FC8 /* FirebaseClient.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,15 +61,16 @@
 		4C948F2580F9EA982E2FF2A4 /* city3.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city3.jpg; sourceTree = "<group>"; };
 		52C1F9BE6C9DD6FE7EE365A8 /* Places.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Places.json; sourceTree = "<group>"; };
 		77CCFB10813AA8DAB5350887 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7E2AD0C038A509BD2E1AFF73 /* FirebaseAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseAccount.swift; sourceTree = "<group>"; };
 		81BE15FD5CE428EFF9A31965 /* WalkTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		85B10D2F8641D456E72C77BD /* city2.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city2.jpg; sourceTree = "<group>"; };
-		9402DC2514AEC019073FFA12 /* Michikusa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Michikusa.entitlements; sourceTree = "<group>"; };
 		9BC2A978F899352D7FE03892 /* city4.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city4.jpg; sourceTree = "<group>"; };
 		BEAD8311FBF7B292332FF09F /* JournalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTests.swift; sourceTree = "<group>"; };
 		D0866891CB9ED8B903E66736 /* Field.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Field.swift; sourceTree = "<group>"; };
 		D0CF49DE8AC254C153446E62 /* city0.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = city0.jpg; sourceTree = "<group>"; };
 		D4AC953BA410270604D4EA96 /* Routes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Routes.swift; sourceTree = "<group>"; };
 		E9FB12B3A7AD0542DA34C68E /* Drift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drift.swift; sourceTree = "<group>"; };
+		EE8D09BF59660AC125965FC8 /* FirebaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +79,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				7250BEA2B2513BE664F7E9E8 /* ZIPFoundation in Frameworks */,
+				46B75456707716BBA0E070C9 /* FirebaseAuth in Frameworks */,
+				A79E83811EA8D48CE84B8F51 /* FirebaseCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,8 +99,9 @@
 				9BC2A978F899352D7FE03892 /* city4.jpg */,
 				E9FB12B3A7AD0542DA34C68E /* Drift.swift */,
 				D0866891CB9ED8B903E66736 /* Field.swift */,
+				7E2AD0C038A509BD2E1AFF73 /* FirebaseAccount.swift */,
+				EE8D09BF59660AC125965FC8 /* FirebaseClient.swift */,
 				0AA6A78474E9C0245D089AAE /* JournalPDF.swift */,
-				9402DC2514AEC019073FFA12 /* Michikusa.entitlements */,
 				52C1F9BE6C9DD6FE7EE365A8 /* Places.json */,
 				289D474DC16A2C87CED1E381 /* Planner.swift */,
 				D4AC953BA410270604D4EA96 /* Routes.swift */,
@@ -175,6 +183,8 @@
 			name = Michikusa;
 			packageProductDependencies = (
 				5223EA440B9960133C0BD39B /* ZIPFoundation */,
+				684ABD601C0EFE15C7915752 /* FirebaseAuth */,
+				D96821FF368EAAC11B8967F9 /* FirebaseCore */,
 			);
 			productName = Michikusa;
 			productReference = 02A990707AF211EEC4884721 /* Michikusa.app */;
@@ -222,6 +232,7 @@
 			mainGroup = 8BCF863135A60BD9140EBDB0;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				F01EC9C10BBE9CEA2568649E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				53F84A1872DCCCC1BA90125D /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -269,6 +280,8 @@
 				6BE081939A6CD80E02526C9B /* App.swift in Sources */,
 				6A5D384C6C68261ADA8C9248 /* Drift.swift in Sources */,
 				53BF8359E09DC23B077BC3A6 /* Field.swift in Sources */,
+				A4AD3B190FC932989A38DEDF /* FirebaseAccount.swift in Sources */,
+				F5F6D90284F98E62B19B9B3B /* FirebaseClient.swift in Sources */,
 				8AAC5A39DCDBF147C076C9D7 /* JournalPDF.swift in Sources */,
 				17C3C31EB9D725370D72A7C6 /* Planner.swift in Sources */,
 				2F3B946D06DAB58A0C1C7BE8 /* Routes.swift in Sources */,
@@ -305,7 +318,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Michikusa/Michikusa.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_CFBundleDisplayName = "道草";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "規劃起點或依選擇記錄散步足跡。出発点と任意の歩行記録に使用。Plan your start or record an optional walk trace.";
@@ -360,7 +372,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Michikusa/Michikusa.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_CFBundleDisplayName = "道草";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "規劃起點或依選擇記錄散步足跡。出発点と任意の歩行記録に使用。Plan your start or record an optional walk trace.";
@@ -586,6 +597,14 @@
 				version = 0.9.21;
 			};
 		};
+		F01EC9C10BBE9CEA2568649E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 12.19.3;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -593,6 +612,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 53F84A1872DCCCC1BA90125D /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
 			productName = ZIPFoundation;
+		};
+		684ABD601C0EFE15C7915752 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F01EC9C10BBE9CEA2568649E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		D96821FF368EAAC11B8967F9 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F01EC9C10BBE9CEA2568649E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
